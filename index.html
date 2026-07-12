@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Optimization -->
+    <title data-i18n="metaTitle">ستيك هاوس الرياض | تجربة تناول لحوم فاخرة ومبتكرة</title>
+    <meta name="description" content="ستيك هاوس الرياض - يقدم أجود قطع اللحم الفاخرة، برجر الذواقة، وتجربة طعام استثنائية وباقة خدمات راقية في قلب الرياض، المملكة العربية السعودية. احجز طاولتك الآن.">
+    <meta name="keywords" content="Best Steakhouse Riyadh, Gourmet Burgers Saudi Arabia, Premium Dining Riyadh, ستيك هاوس الرياض, افضل مطعم ستيك الرياض">
+    
+    <!-- Open Graph Metadata for Social Platforms -->
+    <meta property="og:title" content="Steak House Riyadh | Premium Dining Experience">
+    <meta property="og:description" content="Experience premium cuts of Wagyu, gourmet burgers, and an elevated culinary journey in Riyadh.">
+    <meta property="og:type" content="restaurant">
+    <meta property="og:url" content="https://steakhouse.sa">
+    
+    <!-- Leaflet.js Mapping Library (CDN) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- JSON-LD Local SEO Restaurant Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Steak House / ستيك هاوس",
+      "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=600",
+      "@id": "https://steakhouse.sa",
+      "url": "https://steakhouse.sa",
+      "telephone": "+966554772166",
+      "priceRange": "$$$$",
+      "servesCuisine": "Steakhouse, Gourmet Burgers, Seafood",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Al Tahlia Street, Al Olaya",
+        "addressLocality": "Riyadh",
+        "addressRegion": "Riyadh Province",
+        "postalCode": "12241",
+        "addressCountry": "SA"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 24.6983,
+        "longitude": 46.6853
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Saturday",
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday"
+          ],
+          "opens": "12:00",
+          "closes": "00:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "12:00",
+          "closes": "01:00"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/steakhouse_sa",
+        "https://twitter.com/steakhouse_sa"
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <!-- Main Website Wrapper -->
+    <div id="main-site-content">
+        
+        <!-- Header -->
+        <header>
+            <div class="container header-container">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-fire-burner"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title" data-i18n="logoTitle">ستيك هاوس</span>
+                        <span class="logo-subtitle" data-i18n="logoSubtitle">STEAK HOUSE</span>
+                    </div>
+                </a>
+                
+                <nav id="nav-menu">
+                    <ul>
+                        <li class="active"><a href="#" data-i18n="navHome">الرئيسية</a></li>
+                        <li><a href="#services" data-i18n="navServices">خدماتنا</a></li>
+                        <li><a href="#menu" data-i18n="navMenu">قائمتنا</a></li>
+                        <li><a href="#about" data-i18n="navAbout">عن الشركة</a></li>
+                        <li><a href="#locations" data-i18n="navLocations">فروعنا</a></li>
+                        <li><a href="#gallery" data-i18n="navGallery">المعرض</a></li>
+                        <li><a href="#reserve" data-i18n="navReserve">الحجوزات</a></li>
+                        <li class="mobile-only"><a href="#" class="btn btn-accent trigger-booking" data-i18n="navBook">احجز طاولتك</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <button class="lang-toggle" id="lang-toggle-btn" onclick="window.App.toggleLanguage()">
+                        <i class="fa-solid fa-globe"></i> English
+                    </button>
+                    
+                    <a href="#" class="btn btn-accent trigger-booking desktop-only" data-i18n="btnBookTable">
+                        <i class="fa-solid fa-utensils"></i> احجز طاولتك
+                    </a>
+                    
+                    <button class="burger-menu" id="burger-menu-btn" aria-label="Toggle Navigation">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section with Parallax Storytelling -->
+        <section class="hero" id="home">
+            <div class="hero-parallax-bg" id="hero-bg"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <span class="badge" data-i18n="heroBadge">وجهة اللحوم الفاخرة بالرياض</span>
+                    <h1 class="hero-title" data-i18n="heroTitle">عراقة الطهي تلتقي بفن الشواء الحديث</h1>
+                    <p class="hero-subtitle" data-i18n="heroSubtitle">استمتع بتشكيلة فريدة من قطع لحم الواغيو والأنجوس الممتازة، المطهوة بلهب الفحم الطبيعي على أيدي طهاتنا المحترفين لتقديم نكهة لا تنسى.</p>
+                    <div class="hero-ctas">
+                        <a href="#" class="btn btn-accent trigger-booking" data-i18n="heroCTA1">
+                            <i class="fa-solid fa-calendar-check"></i> احجز طاولتك الآن
+                        </a>
+                        <a href="#menu" class="btn btn-secondary" style="color: white; border-color: rgba(255,255,255,0.4);" data-i18n="heroCTA2">
+                            <i class="fa-solid fa-book-open"></i> استعرض قائمتنا
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-scroll-indicator">
+                <span data-i18n="heroScroll">اسحب للأسفل</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- Services / Suggested Services Section -->
+        <section class="section-padding" id="services" style="background-color: white;">
+            <div class="container">
+                <div class="text-center">
+                    <span class="badge" data-i18n="servicesBadge">خدماتنا المتميزة</span>
+                    <h2 class="section-title" data-i18n="servicesTitle">رعاية تفاصيل تجربتك الطهوية</h2>
+                    <p class="section-subtitle" data-i18n="servicesSubtitle">نحن لا نقدم مجرد طعام، بل نصنع تجارب حسية فريدة ترضي شغف عشاق اللحوم الفاخرة.</p>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-cow"></i></div>
+                        <h3 data-i18n="s1Title">ستيك واغيو وأنجوس فاخر</h3>
+                        <p data-i18n="s1Desc">أجود قطع اللحم المختارة بعناية والمعتقة رطباً أو جافاً لضمان قوام طري ونكهة غنية عميقة.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-burger"></i></div>
+                        <h3 data-i18n="s2Title">برجر الذواقة المبتكر</h3>
+                        <p data-i18n="s2Desc">تشكيلة برجر مفرومة طازجاً من لحم الأنجوس مع إضافات الصوص الخاصة والخبز المخبوز محلياً يومياً.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-leaf"></i></div>
+                        <h3 data-i18n="s3Title">بوفيه السلطات الطازجة</h3>
+                        <p data-i18n="s3Desc">ألوان من الخضار والمقبلات العضوية المحضرة فوراً، مع تشكيلة واسعة من التتبيلات الحصرية لمطعمنا.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-wine-glass"></i></div>
+                        <h3 data-i18n="s4Title">كوكتيلات موسمية مبتكرة</h3>
+                        <p data-i18n="s4Desc">قائمة مشروبات باردة وموكتيلات منعشة ممزوجة بالأعشاب الطبيعية والفواكه الاستوائية الطازجة.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-child"></i></div>
+                        <h3 data-i18n="s5Title">وجبات خاصة بالأطفال</h3>
+                        <p data-i18n="s5Desc">خيارات لذيذة ومغذية متوازنة معدة خصيصاً لتناسب أذواق ضيوفنا الصغار في بيئة عائلية مرحة.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-pizza-slice"></i></div>
+                        <h3 data-i18n="s6Title">ضيافة الحفلات والمناسبات</h3>
+                        <p data-i18n="s6Desc">نقل تجربة ستيك هاوس الفاخرة إلى مناسباتكم الخاصة وحفلاتكم الخارجية بخدمة كاملة وتجهيزات راقية.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Menu Section with Category Filters -->
+        <section class="section-padding" id="menu">
+            <div class="container">
+                <div class="text-center">
+                    <span class="badge" data-i18n="menuBadge">استمتع بالمذاق</span>
+                    <h2 class="section-title" data-i18n="menuTitle">استكشف قائمتنا المختارة</h2>
+                    <p class="section-subtitle" data-i18n="menuSubtitle">أطباق مميزة يتم تحضيرها بعناية وشغف لتلبي كافة التوقعات وترتقي بذوقك الطهوي.</p>
+                </div>
+                
+                <div class="menu-filters">
+                    <button class="filter-btn active" data-filter="all" data-i18n="mFilterAll">الكل</button>
+                    <button class="filter-btn" data-filter="steaks" data-i18n="mFilterSteaks">قطع الستيك</button>
+                    <button class="filter-btn" data-filter="burgers" data-i18n="mFilterBurgers">برجر الذواقة</button>
+                    <button class="filter-btn" data-filter="seafood" data-i18n="mFilterSeafood">المأكولات البحرية</button>
+                    <button class="filter-btn" data-filter="sides" data-i18n="mFilterSides">الأطباق الجانبية</button>
+                </div>
+                
+                <div class="menu-grid" id="menu-grid-container">
+                    <!-- Dynamic rendering in app.js -->
+                </div>
+                
+                <div style="text-align: center; margin-top: 50px;">
+                    <a href="#reserve" class="btn btn-accent" data-i18n="btnBookMenuTable">
+                        <i class="fa-solid fa-utensils"></i> احجز طاولتك لتجربة هذه الأطباق
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us (Heritage and Sourcing) Section -->
+        <section class="section-padding" id="about" style="background-color: white;">
+            <div class="container">
+                <div class="about-wrapper">
+                    <div class="about-visual">
+                        <div class="about-img-box">
+                            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800" alt="Steak House Grill Master" id="about-img">
+                        </div>
+                        <div class="about-experience-badge">
+                            <span class="exp-num">15+</span>
+                            <span class="exp-text" data-i18n="aboutExpText">عاماً من التميز</span>
+                        </div>
+                    </div>
+                    
+                    <div class="about-content">
+                        <span class="badge" data-i18n="aboutBadge">قصتنا ومصادرنا</span>
+                        <h2 data-i18n="aboutTitle">التزامنا بالجودة يبدأ من المراعي الطبيعية</h2>
+                        <p data-i18n="aboutDesc1">منذ تأسيسنا في الرياض، حملنا على عاتقنا تقديم معايير جديدة للطهي والضيافة الفاخرة. نحن نؤمن بأن الستيك العظيم يبدأ من المصدر، لذلك نتعامل مباشرة مع أفضل مزارع تربية الماشية الأسترالية والأمريكية المعتمدة التي تغذى على الأعشاب والحبوب الطبيعية بالكامل.</p>
+                        <p data-i18n="aboutDesc2">يتم تعتيق لحومنا رطباً وجافاً في غرف مخصصة ذات حرارة ورطوبة مضبوطة بدقة لمدة تتراوح بين 21 إلى 28 يوماً، مما يمنحها الطراوة والنكهة الغنية. وبدمج هذا الإرث مع روح التحول الثقافي والسياحي لرؤية المملكة 2030، نسعى لنكون الوجهة الأولى لعشاق اللحوم بالمنطقة.</p>
+                        
+                        <div class="about-pillars">
+                            <div class="pillar-item">
+                                <div class="pillar-icon"><i class="fa-solid fa-certificate"></i></div>
+                                <div>
+                                    <h4 data-i18n="p1Title">مصادر معتمدة 100%</h4>
+                                    <p data-i18n="p1Desc">جميع اللحوم المستخدمة حلال وتخضع لأعلى معايير الرقابة الصحية والبيئية.</p>
+                                </div>
+                            </div>
+                            <div class="pillar-item">
+                                <div class="pillar-icon"><i class="fa-solid fa-fire"></i></div>
+                                <div>
+                                    <h4 data-i18n="p2Title">شواء بلهب الفحم</h4>
+                                    <p data-i18n="p2Desc">نستخدم فحم السنديان الطبيعي لإضفاء تلك النكهة الدخانية التقليدية المميزة.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Locations Map Section -->
+        <section class="section-padding" id="locations">
+            <div class="container">
+                <div class="text-center">
+                    <span class="badge" data-i18n="locationsBadge">تفضل بزيارتنا</span>
+                    <h2 class="section-title" data-i18n="locationsTitle">فروعنا في مدينة الرياض</h2>
+                    <p class="section-subtitle" data-i18n="locationsSubtitle">اختر الفرع الأقرب إليك واستكشف تفاصيل الاتصال والاتجاهات لتجربة شواء استثنائية.</p>
+                </div>
+                
+                <div class="map-section-grid">
+                    <!-- Branches Selector List -->
+                    <div class="map-branches-list" id="branches-list-container">
+                        <!-- Rendered dynamically in app.js -->
+                    </div>
+                    
+                    <!-- Leaflet Container -->
+                    <div class="map-container-box">
+                        <div id="leaflet-map"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="section-padding" id="gallery" style="background-color: white;">
+            <div class="container">
+                <div class="text-center">
+                    <span class="badge" data-i18n="galleryBadge">معرض الأطباق</span>
+                    <h2 class="section-title" data-i18n="galleryTitle">فن الطهي بالعدسة الفنية</h2>
+                    <p class="section-subtitle" data-i18n="gallerySubtitle">لقطات فوتوغرافية عالية الدقة لأطباقنا المميزة وأجواء مطاعمنا الفاخرة لتأخذك في رحلة بصرية شهية.</p>
+                </div>
+                
+                <div class="gallery-grid" id="gallery-grid-container">
+                    <!-- Dynamic rendering in app.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Dedicated High-Conversion Lead Capture Section -->
+        <section class="section-padding reservation-section" id="reserve">
+            <div class="container">
+                <div class="reservation-wrapper">
+                    <div class="reservation-info">
+                        <span class="badge" style="border-color: var(--accent-color); color: var(--accent-color);" data-i18n="formBadge">احجز الآن</span>
+                        <h2 data-i18n="formSectionTitle">احجز طاولتك الفاخرة اليوم</h2>
+                        <p data-i18n="formSectionDesc">سواء كنت تخطط لعشاء عمل هام، لقاء رومانسي، أو مناسبة عائلية مميزة، قم بتعبئة النموذج وسيتولى فريقنا تنسيق كافة التفاصيل وتأكيد حجزك فوراً.</p>
+                        
+                        <div class="reservations-stats">
+                            <div class="res-stat-item">
+                                <div class="res-stat-icon"><i class="fa-solid fa-clock"></i></div>
+                                <div>
+                                    <h4 class="gold-text" data-i18n="resStat1Title">تأكيد حجز سريع</h4>
+                                    <p class="res-stat-desc" data-i18n="resStat1Desc">نرد على طلبات الحجز خلال أقل من 15 دقيقة طوال أيام الأسبوع.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="res-stat-item">
+                                <div class="res-stat-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+                                <div>
+                                    <h4 class="gold-text" data-i18n="resStat2Title">خدمات مخصصة VIP</h4>
+                                    <p class="res-stat-desc" data-i18n="resStat2Desc">تجهيزات خاصة، كيك أعياد ميلاد، وقوائم تذوق مخصصة عند الطلب.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="res-stat-item">
+                                <div class="res-stat-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                                <div>
+                                    <h4 class="gold-text" data-i18n="resStat3Title">تواصل مباشر عبر واتساب</h4>
+                                    <p class="res-stat-desc" data-i18n="resStat3Desc">إمكانية الاستفسار المباشر ومتابعة تعديل الحجوزات بسهولة تامة.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="reservation-form-box">
+                        <form id="inline-booking-form">
+                            <!-- Anti-spam Honeypot -->
+                            <div style="display:none;">
+                                <input type="text" id="inline-honeypot" name="honeypot" tabindex="-1" autocomplete="off">
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label" for="inline-name" data-i18n="formName">الاسم الكامل *</label>
+                                    <input type="text" id="inline-name" class="form-control" placeholder="أدخل اسمك الثلاثي" required>
+                                    <span class="field-error" id="err-inline-name"></span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="inline-phone" data-i18n="formPhone">رقم الجوال * (+966)</label>
+                                    <div class="phone-input-wrapper">
+                                        <span class="phone-prefix">+966</span>
+                                        <input type="tel" id="inline-phone" class="form-control phone-control" placeholder="5xxxxxxxx" required>
+                                    </div>
+                                    <span class="field-error" id="err-inline-phone"></span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="inline-email" data-i18n="formEmail">البريد الإلكتروني *</label>
+                                    <input type="email" id="inline-email" class="form-control" placeholder="name@example.com" required>
+                                    <span class="field-error" id="err-inline-email"></span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="inline-restaurant" data-i18n="formBranch">الفرع المطلوب *</label>
+                                    <select id="inline-restaurant" class="form-control branch-select" required>
+                                        <option value="" disabled selected data-i18n="formBranchSelect">-- اختر الفرع --</option>
+                                        <option value="Tahlia St" data-i18n="optTahlia">شارع التحلية / Tahlia St</option>
+                                        <option value="Prince Turki Rd" data-i18n="optPrinceTurki">طريق الأمير تركي / Prince Turki Rd</option>
+                                        <option value="Riyadh Front" data-i18n="optRiyadhFront">رياض فرونت / Riyadh Front</option>
+                                    </select>
+                                    <span class="field-error" id="err-inline-restaurant"></span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="inline-datetime" data-i18n="formDateTime">تاريخ ووقت الموعد *</label>
+                                    <input type="datetime-local" id="inline-datetime" class="form-control" required>
+                                    <span class="field-error" id="err-inline-datetime"></span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="inline-city" data-i18n="formCity">المدينة والمنطقة *</label>
+                                    <input type="text" id="inline-city" class="form-control" placeholder="الرياض، الملقا" required>
+                                    <span class="field-error" id="err-inline-city"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group form-group-full">
+                                <label class="form-label" for="inline-message" data-i18n="formMessage">ملاحظات خاصة أو طلبات (اختياري)</label>
+                                <textarea id="inline-message" class="form-control" rows="3" placeholder="تجهيز كيك ميلاد، حساسية طعام معينة، طاولة خارجية..."></textarea>
+                            </div>
+                            
+                            <div id="inline-form-rate-error" class="rate-limit-error" style="display:none;"></div>
+                            
+                            <button type="submit" class="btn btn-accent btn-full" id="inline-submit-btn">
+                                <span data-i18n="formSubmit">تأكيد وإرسال طلب الحجز</span>
+                            </button>
+                        </form>
+                        
+                        <!-- Success screen -->
+                        <div id="inline-success-box" class="form-success-box" style="display: none;">
+                            <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+                            <h3 data-i18n="successTitle">تم إرسال طلب الحجز بنجاح!</h3>
+                            <p data-i18n="successDesc">شكراً لاختيارك ستيك هاوس. تم استلام بياناتك وتوجيهها لفرعك المفضل. ستصلك رسالة تأكيد إلكترونية، وسنتصل بك لتأكيد الطاولة النهائية.</p>
+                            <a href="https://wa.me/966554772166" target="_blank" class="btn btn-whatsapp btn-full" style="margin-top: 20px;">
+                                <i class="fa-brands fa-whatsapp"></i> <span data-i18n="successWABtn">تأكيد سريع عبر واتساب</span>
+                            </a>
+                            <a href="#menu" class="btn btn-secondary btn-full" style="margin-top: 10px; color: white; border-color: rgba(255,255,255,0.2);" data-i18n="successMenuBtn">
+                                تصفح القائمة أثناء الانتظار
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container footer-top">
+                <div class="footer-column footer-about">
+                    <a href="#" class="logo" style="margin-bottom: 20px;">
+                        <div class="logo-icon"><i class="fa-solid fa-fire-burner"></i></div>
+                        <div class="logo-text">
+                            <span class="logo-title">ستيك هاوس</span>
+                            <span class="logo-subtitle">STEAK HOUSE</span>
+                        </div>
+                    </a>
+                    <p data-i18n="footerDesc">سلسلة مطاعم راقية تقدم أجود أنواع ستيك اللحم البقري الممتاز وبرجر الذواقة المبتكر في الرياض. نلتزم بأعلى معايير الجودة والاستدامة تماشياً مع رؤية المملكة 2030.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/steakhouse_sa" target="_blank" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://twitter.com/steakhouse_sa" target="_blank" class="social-link" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="https://www.tiktok.com/@steakhouse_sa" target="_blank" class="social-link" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-i18n="fLinksTitle">روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home" data-i18n="navHome">الرئيسية</a></li>
+                        <li><a href="#services" data-i18n="navServices">خدماتنا</a></li>
+                        <li><a href="#menu" data-i18n="navMenu">قائمتنا</a></li>
+                        <li><a href="#about" data-i18n="navAbout">عن الشركة</a></li>
+                        <li><a href="#locations" data-i18n="navLocations">فروعنا</a></li>
+                        <li><a href="#gallery" data-i18n="navGallery">المعرض</a></li>
+                        <li><a href="#admin" style="font-weight: 700;" data-i18n="navAdmin">لوحة الإدارة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-i18n="fContactTitle">قنوات الاتصال</h3>
+                    <div class="footer-contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>
+                            <strong data-i18n="ccPhone">الهاتف الموحد</strong><br>
+                            <a href="tel:+966554772166">+966 55 477 2166</a>
+                        </span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>
+                            <strong data-i18n="ccEmail">البريد الإلكتروني</strong><br>
+                            <a href="mailto:info@steakhouse.sa">info@steakhouse.sa</a>
+                        </span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>
+                            <strong data-i18n="ccAddress">المقر الرئيسي</strong><br>
+                            <span data-i18n="ccAddressDetail">طريق الأمير تركي الأول، المحمدية، الرياض، المملكة العربية السعودية</span>
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-i18n="fHoursTitle">ساعات العمل</h3>
+                    <table class="footer-hours-table">
+                        <tr>
+                            <td data-i18n="dayWeek">السبت - الأربعاء</td>
+                            <td style="text-align: left;" dir="ltr">12:00 PM - 12:00 AM</td>
+                        </tr>
+                        <tr>
+                            <td data-i18n="dayWeekend">الخميس - الجمعة</td>
+                            <td style="text-align: left;" dir="ltr">12:00 PM - 01:00 AM</td>
+                        </tr>
+                        <tr>
+                            <td data-i18n="daySalad">بوفيه السلطات</td>
+                            <td style="text-align: left;" dir="ltr">01:00 PM - 11:00 PM</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="container footer-bottom">
+                <span id="footer-rights" data-i18n="footerRights">جميع الحقوق محفوظة © 2026 ستيك هاوس. الرياض، المملكة العربية السعودية.</span>
+                <div style="display: flex; gap: 20px;">
+                    <a href="#admin" data-i18n="navAdminLink">بوابة الإدارة</a>
+                    <a href="#" data-i18n="navPrivacy">سياسة الخصوصية</a>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Booking Modal (Lead Capture Modal) -->
+    <div class="modal-overlay" id="booking-modal">
+        <div class="modal-container">
+            <button class="modal-close-btn" id="close-modal-btn" aria-label="Close Modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-header">
+                    <h3 class="modal-title" data-i18n="modalTitle">حجز طاولة سريع</h3>
+                    <p class="modal-subtitle" data-i18n="modalSubtitle">يرجى تعبئة كافة التفاصيل المطلوبة وسنتواصل معك فوراً لتأكيد الحجز.</p>
+                </div>
+                
+                <form id="modal-booking-form">
+                    <!-- Anti-spam Honeypot -->
+                    <div style="display:none;">
+                        <input type="text" id="modal-honeypot" name="honeypot" tabindex="-1" autocomplete="off">
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="modal-name" data-i18n="formName">الاسم الكامل *</label>
+                            <input type="text" id="modal-name" class="form-control" placeholder="أدخل اسمك الثلاثي" required>
+                            <span class="field-error" id="err-modal-name"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="modal-phone" data-i18n="formPhone">رقم الجوال * (+966)</label>
+                            <div class="phone-input-wrapper">
+                                <span class="phone-prefix">+966</span>
+                                <input type="tel" id="modal-phone" class="form-control phone-control" placeholder="5xxxxxxxx" required>
+                            </div>
+                            <span class="field-error" id="err-modal-phone"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="modal-email" data-i18n="formEmail">البريد الإلكتروني *</label>
+                            <input type="email" id="modal-email" class="form-control" placeholder="name@example.com" required>
+                            <span class="field-error" id="err-modal-email"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="modal-restaurant" data-i18n="formBranch">الفرع المطلوب *</label>
+                            <select id="modal-restaurant" class="form-control branch-select" required>
+                                <option value="" disabled selected data-i18n="formBranchSelect">-- اختر الفرع --</option>
+                                <option value="Tahlia St" data-i18n="optTahlia">شارع التحلية / Tahlia St</option>
+                                <option value="Prince Turki Rd" data-i18n="optPrinceTurki">طريق الأمير تركي / Prince Turki Rd</option>
+                                <option value="Riyadh Front" data-i18n="optRiyadhFront">رياض فرونت / Riyadh Front</option>
+                            </select>
+                            <span class="field-error" id="err-modal-restaurant"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="modal-datetime" data-i18n="formDateTime">تاريخ ووقت الموعد *</label>
+                            <input type="datetime-local" id="modal-datetime" class="form-control" required>
+                            <span class="field-error" id="err-modal-datetime"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="modal-city" data-i18n="formCity">المدينة والمنطقة *</label>
+                            <input type="text" id="modal-city" class="form-control" placeholder="الرياض، السليمانية" required>
+                            <span class="field-error" id="err-modal-city"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="modal-message" data-i18n="formMessage">ملاحظات خاصة أو طلبات (اختياري)</label>
+                        <textarea id="modal-message" class="form-control" rows="3" placeholder="تجهيز كيك ميلاد، حساسية طعام معينة، طاولة خارجية..."></textarea>
+                    </div>
+                    
+                    <div id="modal-form-rate-error" class="rate-limit-error" style="display:none;"></div>
+                    
+                    <button type="submit" class="btn btn-accent btn-full" id="modal-submit-btn" style="margin-top: 15px;">
+                        <span data-i18n="formSubmit">تأكيد وإرسال طلب الحجز</span>
+                    </button>
+                </form>
+                
+                <!-- Success screen -->
+                <div id="modal-success-box" class="form-success-box" style="display: none;">
+                    <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <h3 data-i18n="successTitle">تم إرسال طلب الحجز بنجاح!</h3>
+                    <p data-i18n="successDesc">شكراً لاختيارك ستيك هاوس. تم استلام بياناتك وتوجيهها لفرعك المفضل. ستصلك رسالة تأكيد إلكترونية، وسنتصل بك لتأكيد الطاولة النهائية.</p>
+                    <a href="https://wa.me/966554772166" target="_blank" class="btn btn-whatsapp btn-full" style="margin-top: 20px;">
+                        <i class="fa-brands fa-whatsapp"></i> <span data-i18n="successWABtn">تأكيد سريع عبر واتساب</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Portal Wrapper (Target of Router Hash) -->
+    <div id="admin-dashboard-section" style="display: none;">
+        <!-- Loaded dynamically from admin.js -->
+    </div>
+
+    <!-- WhatsApp Floating Widget (Always Visible on Web) -->
+    <a href="https://wa.me/966554772166?text=Hello%20Steak%20House%2C%20I%20would%20like%20to%20inquire%20about%20a%20table%20reservation%2Fcatering%20services." target="_blank" class="whatsapp-floating" id="whatsapp-widget" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Sticky Mobile Bottom Bar -->
+    <div class="bottom-sticky-bar">
+        <div class="bottom-bar-container">
+            <a href="#" class="bottom-bar-item active" id="mbar-home">
+                <i class="fa-solid fa-house"></i>
+                <span data-i18n="mbarHome">الرئيسية</span>
+            </a>
+            <a href="#menu" class="bottom-bar-item" id="mbar-menu">
+                <i class="fa-solid fa-utensils"></i>
+                <span data-i18n="mbarMenu">القائمة</span>
+            </a>
+            <a href="https://wa.me/966554772166?text=Hello%20Steak%20House%2C%20I%20would%20like%20to%20inquire%20about%20a%20table%20reservation%2Fcatering%20services." target="_blank" class="bottom-bar-item whatsapp-item">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>واتساب</span>
+            </a>
+            <a href="#" class="bottom-bar-item book-now-item trigger-booking">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span data-i18n="mbarBook">احجز الآن</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Leaflet JS Library (CDN) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Supabase CDN Client Library (For Lovable Cloud integrations) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Client Scripts -->
+    <script src="app.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
