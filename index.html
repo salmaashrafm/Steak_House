@@ -33,7 +33,7 @@
       "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=600",
       "@id": "https://steakhouse.sa",
       "url": "https://steakhouse.sa",
-      "telephone": "+966554772166",
+      "telephone": "+966558586602",
       "priceRange": "$$$$",
       "servesCuisine": "Steakhouse, Gourmet Burgers, Seafood",
       "address": {
@@ -126,17 +126,96 @@
         <!-- Hero Section with Parallax Storytelling -->
         <section class="hero" id="home">
             <div class="hero-parallax-bg" id="hero-bg"></div>
-            <div class="container">
+            <div class="container hero-container-grid">
                 <div class="hero-content">
                     <span class="badge" data-i18n="heroBadge">وجهة اللحوم الفاخرة بالرياض</span>
                     <h1 class="hero-title" data-i18n="heroTitle">عراقة الطهي تلتقي بفن الشواء الحديث</h1>
                     <p class="hero-subtitle" data-i18n="heroSubtitle">استمتع بتشكيلة فريدة من قطع لحم الواغيو والأنجوس الممتازة، المطهوة بلهب الفحم الطبيعي على أيدي طهاتنا المحترفين لتقديم نكهة لا تنسى.</p>
                     <div class="hero-ctas">
-                        <a href="#" class="btn btn-accent trigger-booking" data-i18n="heroCTA1">
+                        <a href="#reserve" class="btn btn-accent" data-i18n="heroCTA1">
                             <i class="fa-solid fa-calendar-check"></i> احجز طاولتك الآن
                         </a>
                         <a href="#menu" class="btn btn-secondary" style="color: white; border-color: rgba(255,255,255,0.4);" data-i18n="heroCTA2">
                             <i class="fa-solid fa-book-open"></i> استعرض قائمتنا
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Form Box -->
+                <div class="hero-form-box">
+                    <h3 class="hero-form-title" data-i18n="heroFormTitle">احجز طاولتك الآن / Book Table</h3>
+                    <form id="hero-booking-form">
+                        <!-- Anti-spam Honeypot -->
+                        <div style="display:none;">
+                            <input type="text" id="hero-honeypot" name="honeypot" tabindex="-1" autocomplete="off">
+                        </div>
+                        
+                        <div class="form-grid-hero">
+                            <div class="form-group">
+                                <label class="form-label" for="hero-name" data-i18n="formName">الاسم الكامل *</label>
+                                <input type="text" id="hero-name" class="form-control" placeholder="أدخل اسمك الثلاثي" required>
+                                <span class="field-error" id="err-hero-name"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="hero-phone" data-i18n="formPhone">رقم الجوال * (+966)</label>
+                                <div class="phone-input-wrapper">
+                                    <span class="phone-prefix">+966</span>
+                                    <input type="tel" id="hero-phone" class="form-control phone-control" placeholder="5xxxxxxxx" required>
+                                </div>
+                                <span class="field-error" id="err-hero-phone"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="hero-email" data-i18n="formEmail">البريد الإلكتروني *</label>
+                                <input type="email" id="hero-email" class="form-control" placeholder="name@example.com" required>
+                                <span class="field-error" id="err-hero-email"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="hero-interest" data-i18n="formInterest">الاهتمام *</label>
+                                <select id="hero-interest" class="form-control interest-select" required>
+                                    <option value="" disabled selected data-i18n="formInterestSelect">-- اختر الاهتمام --</option>
+                                    <option value="Lunch/Dinner" data-i18n="optLunchDinner">غداء / عشاء / Lunch/Dinner</option>
+                                    <option value="Corporate Event" data-i18n="optCorporate">مناسبة شركات / Corporate Event</option>
+                                    <option value="Birthday Party" data-i18n="optBirthday">حفلة عيد ميلاد / Birthday Party</option>
+                                    <option value="VIP Catering" data-i18n="optCatering">VIP ضيافة خاصة / VIP Catering</option>
+                                </select>
+                                <span class="field-error" id="err-hero-interest"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="hero-datetime" data-i18n="formDateTime">تاريخ ووقت الموعد *</label>
+                                <input type="datetime-local" id="hero-datetime" class="form-control" required>
+                                <span class="field-error" id="err-hero-datetime"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="hero-city" data-i18n="formCity">المدينة *</label>
+                                <select id="hero-city" class="form-control city-select" required>
+                                    <option value="" disabled selected data-i18n="formCitySelect">-- اختر المدينة --</option>
+                                    <option value="Riyadh" data-i18n="optRiyadh">الرياض / Riyadh</option>
+                                    <option value="Jeddah" data-i18n="optJeddah">جدة / Jeddah</option>
+                                    <option value="Khobar" data-i18n="optKhobar">الخبر / Khobar</option>
+                                </select>
+                                <span class="field-error" id="err-hero-city"></span>
+                            </div>
+                        </div>
+                        
+                        <div id="hero-form-rate-error" class="rate-limit-error" style="display:none;"></div>
+                        
+                        <button type="submit" class="btn btn-accent btn-full" id="hero-submit-btn">
+                            <span data-i18n="formSubmit">تأكيد وإرسال طلب الحجز</span>
+                        </button>
+                    </form>
+                    
+                    <!-- Success screen -->
+                    <div id="hero-success-box" class="form-success-box" style="display: none;">
+                        <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+                        <h3 data-i18n="successTitle">شكراً لاختيارك ستيك هاوس. تم استلام طلبك.</h3>
+                        <p data-i18n="successDesc">تم استلام طلبك بنجاح. ستصلك رسالة تأكيد إلكترونية فوراً.</p>
+                        <a href="https://wa.me/966558586602" target="_blank" class="btn btn-whatsapp btn-full" style="margin-top: 20px;">
+                            <i class="fa-brands fa-whatsapp"></i> <span data-i18n="successWABtn">تأكيد سريع عبر واتساب</span>
                         </a>
                     </div>
                 </div>
@@ -147,8 +226,7 @@
             </div>
         </section>
 
-        <!-- Services / Suggested Services Section -->
-        <section class="section-padding" id="services" style="background-color: white;">
+        <section class="section-padding" id="services">
             <div class="container">
                 <div class="text-center">
                     <span class="badge" data-i18n="servicesBadge">خدماتنا المتميزة</span>
@@ -159,8 +237,8 @@
                 <div class="services-grid">
                     <div class="service-card">
                         <div class="service-icon"><i class="fa-solid fa-cow"></i></div>
-                        <h3 data-i18n="s1Title">ستيك واغيو وأنجوس فاخر</h3>
-                        <p data-i18n="s1Desc">أجود قطع اللحم المختارة بعناية والمعتقة رطباً أو جافاً لضمان قوام طري ونكهة غنية عميقة.</p>
+                        <h3 data-i18n="s1Title">ستيك يو إس دي إيه تشويس الفاخر</h3>
+                        <p data-i18n="s1Desc">أجود قطع اللحم البقري الممتازة والمعتقة لضمان قوام طري ونكهة غنية عميقة.</p>
                     </div>
                     
                     <div class="service-card">
@@ -176,21 +254,21 @@
                     </div>
                     
                     <div class="service-card">
-                        <div class="service-icon"><i class="fa-solid fa-wine-glass"></i></div>
-                        <h3 data-i18n="s4Title">كوكتيلات موسمية مبتكرة</h3>
-                        <p data-i18n="s4Desc">قائمة مشروبات باردة وموكتيلات منعشة ممزوجة بالأعشاب الطبيعية والفواكه الاستوائية الطازجة.</p>
-                    </div>
-                    
-                    <div class="service-card">
                         <div class="service-icon"><i class="fa-solid fa-child"></i></div>
-                        <h3 data-i18n="s5Title">وجبات خاصة بالأطفال</h3>
-                        <p data-i18n="s5Desc">خيارات لذيذة ومغذية متوازنة معدة خصيصاً لتناسب أذواق ضيوفنا الصغار في بيئة عائلية مرحة.</p>
+                        <h3 data-i18n="s4Title">قائمة وجبات الأطفال</h3>
+                        <p data-i18n="s4Desc">خيارات لذيذة ومغذية متوازنة معدة خصيصاً لتناسب أذواق ضيوفنا الصغار في بيئة عائلية مرحة.</p>
                     </div>
                     
                     <div class="service-card">
-                        <div class="service-icon"><i class="fa-solid fa-pizza-slice"></i></div>
-                        <h3 data-i18n="s6Title">ضيافة الحفلات والمناسبات</h3>
-                        <p data-i18n="s6Desc">نقل تجربة ستيك هاوس الفاخرة إلى مناسباتكم الخاصة وحفلاتكم الخارجية بخدمة كاملة وتجهيزات راقية.</p>
+                        <div class="service-icon"><i class="fa-solid fa-briefcase"></i></div>
+                        <h3 data-i18n="s5Title">استضافة مناسبات الشركات</h3>
+                        <p data-i18n="s5Desc">تجهيز صالات وقوائم طعام خاصة بلقاءات واجتماعات الشركات والمؤسسات بخدمة استثنائية.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-bell-concierge"></i></div>
+                        <h3 data-i18n="s6Title">خدمات الضيافة الفاخرة VIP</h3>
+                        <p data-i18n="s6Desc">نقل تجربة شواء ستيك هاوس الفاخرة إلى مناسباتكم وحفلاتكم الخاصة بخدمة كاملة وتجهيزات راقية.</p>
                     </div>
                 </div>
             </div>
@@ -217,6 +295,11 @@
                     <!-- Dynamic rendering in app.js -->
                 </div>
                 
+                <!-- Mobile Accordion Menu Container -->
+                <div class="menu-accordion-wrapper" id="menu-accordion-container">
+                    <!-- Dynamic rendering in app.js for mobile view -->
+                </div>
+                
                 <div style="text-align: center; margin-top: 50px;">
                     <a href="#reserve" class="btn btn-accent" data-i18n="btnBookMenuTable">
                         <i class="fa-solid fa-utensils"></i> احجز طاولتك لتجربة هذه الأطباق
@@ -225,8 +308,7 @@
             </div>
         </section>
 
-        <!-- About Us (Heritage and Sourcing) Section -->
-        <section class="section-padding" id="about" style="background-color: white;">
+        <section class="section-padding" id="about">
             <div class="container">
                 <div class="about-wrapper">
                     <div class="about-visual">
@@ -289,8 +371,7 @@
             </div>
         </section>
 
-        <!-- Gallery Section -->
-        <section class="section-padding" id="gallery" style="background-color: white;">
+        <section class="section-padding" id="gallery">
             <div class="container">
                 <div class="text-center">
                     <span class="badge" data-i18n="galleryBadge">معرض الأطباق</span>
@@ -370,14 +451,15 @@
                                 </div>
                                 
                                 <div class="form-group">
-                                    <label class="form-label" for="inline-restaurant" data-i18n="formBranch">الفرع المطلوب *</label>
-                                    <select id="inline-restaurant" class="form-control branch-select" required>
-                                        <option value="" disabled selected data-i18n="formBranchSelect">-- اختر الفرع --</option>
-                                        <option value="Tahlia St" data-i18n="optTahlia">شارع التحلية / Tahlia St</option>
-                                        <option value="Prince Turki Rd" data-i18n="optPrinceTurki">طريق الأمير تركي / Prince Turki Rd</option>
-                                        <option value="Riyadh Front" data-i18n="optRiyadhFront">رياض فرونت / Riyadh Front</option>
+                                    <label class="form-label" for="inline-interest" data-i18n="formInterest">الاهتمام المطلوبة *</label>
+                                    <select id="inline-interest" class="form-control interest-select" required>
+                                        <option value="" disabled selected data-i18n="formInterestSelect">-- اختر الاهتمام --</option>
+                                        <option value="Lunch/Dinner" data-i18n="optLunchDinner">غداء / عشاء / Lunch/Dinner</option>
+                                        <option value="Corporate Event" data-i18n="optCorporate">مناسبة شركات / Corporate Event</option>
+                                        <option value="Birthday Party" data-i18n="optBirthday">حفلة عيد ميلاد / Birthday Party</option>
+                                        <option value="VIP Catering" data-i18n="optCatering">VIP ضيافة خاصة / VIP Catering</option>
                                     </select>
-                                    <span class="field-error" id="err-inline-restaurant"></span>
+                                    <span class="field-error" id="err-inline-interest"></span>
                                 </div>
                                 
                                 <div class="form-group">
@@ -388,7 +470,12 @@
                                 
                                 <div class="form-group">
                                     <label class="form-label" for="inline-city" data-i18n="formCity">المدينة والمنطقة *</label>
-                                    <input type="text" id="inline-city" class="form-control" placeholder="الرياض، الملقا" required>
+                                    <select id="inline-city" class="form-control city-select" required>
+                                        <option value="" disabled selected data-i18n="formCitySelect">-- اختر المدينة --</option>
+                                        <option value="Riyadh" data-i18n="optRiyadh">الرياض / Riyadh</option>
+                                        <option value="Jeddah" data-i18n="optJeddah">جدة / Jeddah</option>
+                                        <option value="Khobar" data-i18n="optKhobar">الخبر / Khobar</option>
+                                    </select>
                                     <span class="field-error" id="err-inline-city"></span>
                                 </div>
                             </div>
@@ -408,9 +495,9 @@
                         <!-- Success screen -->
                         <div id="inline-success-box" class="form-success-box" style="display: none;">
                             <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
-                            <h3 data-i18n="successTitle">تم إرسال طلب الحجز بنجاح!</h3>
-                            <p data-i18n="successDesc">شكراً لاختيارك ستيك هاوس. تم استلام بياناتك وتوجيهها لفرعك المفضل. ستصلك رسالة تأكيد إلكترونية، وسنتصل بك لتأكيد الطاولة النهائية.</p>
-                            <a href="https://wa.me/966554772166" target="_blank" class="btn btn-whatsapp btn-full" style="margin-top: 20px;">
+                            <h3 data-i18n="successTitle">شكراً لاختيارك ستيك هاوس. تم استلام طلبك.</h3>
+                            <p data-i18n="successDesc">تم استلام طلبك بنجاح. ستصلك رسالة تأكيد إلكترونية فوراً.</p>
+                            <a href="https://wa.me/966558586602" target="_blank" class="btn btn-whatsapp btn-full" style="margin-top: 20px;">
                                 <i class="fa-brands fa-whatsapp"></i> <span data-i18n="successWABtn">تأكيد سريع عبر واتساب</span>
                             </a>
                             <a href="#menu" class="btn btn-secondary btn-full" style="margin-top: 10px; color: white; border-color: rgba(255,255,255,0.2);" data-i18n="successMenuBtn">
@@ -460,7 +547,7 @@
                         <i class="fa-solid fa-phone"></i>
                         <span>
                             <strong data-i18n="ccPhone">الهاتف الموحد</strong><br>
-                            <a href="tel:+966554772166">+966 55 477 2166</a>
+                            <a href="tel:+966558586602">+966 55 858 6602</a>
                         </span>
                     </div>
                     <div class="footer-contact-item">
@@ -548,14 +635,15 @@
                         </div>
                         
                         <div class="form-group">
-                            <label class="form-label" for="modal-restaurant" data-i18n="formBranch">الفرع المطلوب *</label>
-                            <select id="modal-restaurant" class="form-control branch-select" required>
-                                <option value="" disabled selected data-i18n="formBranchSelect">-- اختر الفرع --</option>
-                                <option value="Tahlia St" data-i18n="optTahlia">شارع التحلية / Tahlia St</option>
-                                <option value="Prince Turki Rd" data-i18n="optPrinceTurki">طريق الأمير تركي / Prince Turki Rd</option>
-                                <option value="Riyadh Front" data-i18n="optRiyadhFront">رياض فرونت / Riyadh Front</option>
+                            <label class="form-label" for="modal-interest" data-i18n="formInterest">الاهتمام المطلوبة *</label>
+                            <select id="modal-interest" class="form-control interest-select" required>
+                                <option value="" disabled selected data-i18n="formInterestSelect">-- اختر الاهتمام --</option>
+                                <option value="Lunch/Dinner" data-i18n="optLunchDinner">غداء / عشاء / Lunch/Dinner</option>
+                                <option value="Corporate Event" data-i18n="optCorporate">مناسبة شركات / Corporate Event</option>
+                                <option value="Birthday Party" data-i18n="optBirthday">حفلة عيد ميلاد / Birthday Party</option>
+                                <option value="VIP Catering" data-i18n="optCatering">VIP ضيافة خاصة / VIP Catering</option>
                             </select>
-                            <span class="field-error" id="err-modal-restaurant"></span>
+                            <span class="field-error" id="err-modal-interest"></span>
                         </div>
                         
                         <div class="form-group">
@@ -566,7 +654,12 @@
                         
                         <div class="form-group">
                             <label class="form-label" for="modal-city" data-i18n="formCity">المدينة والمنطقة *</label>
-                            <input type="text" id="modal-city" class="form-control" placeholder="الرياض، السليمانية" required>
+                            <select id="modal-city" class="form-control city-select" required>
+                                <option value="" disabled selected data-i18n="formCitySelect">-- اختر المدينة --</option>
+                                <option value="Riyadh" data-i18n="optRiyadh">الرياض / Riyadh</option>
+                                <option value="Jeddah" data-i18n="optJeddah">جدة / Jeddah</option>
+                                <option value="Khobar" data-i18n="optKhobar">الخبر / Khobar</option>
+                            </select>
                             <span class="field-error" id="err-modal-city"></span>
                         </div>
                     </div>
@@ -586,9 +679,9 @@
                 <!-- Success screen -->
                 <div id="modal-success-box" class="form-success-box" style="display: none;">
                     <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
-                    <h3 data-i18n="successTitle">تم إرسال طلب الحجز بنجاح!</h3>
-                    <p data-i18n="successDesc">شكراً لاختيارك ستيك هاوس. تم استلام بياناتك وتوجيهها لفرعك المفضل. ستصلك رسالة تأكيد إلكترونية، وسنتصل بك لتأكيد الطاولة النهائية.</p>
-                    <a href="https://wa.me/966554772166" target="_blank" class="btn btn-whatsapp btn-full" style="margin-top: 20px;">
+                    <h3 data-i18n="successTitle">شكراً لاختيارك ستيك هاوس. تم استلام طلبك.</h3>
+                    <p data-i18n="successDesc">تم استلام طلبك بنجاح. ستصلك رسالة تأكيد إلكترونية فوراً.</p>
+                    <a href="https://wa.me/966558586602" target="_blank" class="btn btn-whatsapp btn-full" style="margin-top: 20px;">
                         <i class="fa-brands fa-whatsapp"></i> <span data-i18n="successWABtn">تأكيد سريع عبر واتساب</span>
                     </a>
                 </div>
@@ -602,28 +695,24 @@
     </div>
 
     <!-- WhatsApp Floating Widget (Always Visible on Web) -->
-    <a href="https://wa.me/966554772166?text=Hello%20Steak%20House%2C%20I%20would%20like%20to%20inquire%20about%20a%20table%20reservation%2Fcatering%20services." target="_blank" class="whatsapp-floating" id="whatsapp-widget" aria-label="Chat on WhatsApp">
+    <a href="https://wa.me/966558586602?text=Hello%20Steak%20House%2C%20I%20would%20like%20to%20make%20a%20reservation%2Finquiry." target="_blank" class="whatsapp-floating" id="whatsapp-widget" aria-label="Chat on WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
     <!-- Sticky Mobile Bottom Bar -->
     <div class="bottom-sticky-bar">
         <div class="bottom-bar-container">
-            <a href="#" class="bottom-bar-item active" id="mbar-home">
-                <i class="fa-solid fa-house"></i>
-                <span data-i18n="mbarHome">الرئيسية</span>
+            <a href="tel:+966558586602" class="bottom-bar-item" id="mbar-call">
+                <i class="fa-solid fa-phone"></i>
+                <span data-i18n="mbarCall">اتصل الآن</span>
             </a>
-            <a href="#menu" class="bottom-bar-item" id="mbar-menu">
-                <i class="fa-solid fa-utensils"></i>
-                <span data-i18n="mbarMenu">القائمة</span>
-            </a>
-            <a href="https://wa.me/966554772166?text=Hello%20Steak%20House%2C%20I%20would%20like%20to%20inquire%20about%20a%20table%20reservation%2Fcatering%20services." target="_blank" class="bottom-bar-item whatsapp-item">
-                <i class="fa-brands fa-whatsapp"></i>
-                <span>واتساب</span>
-            </a>
-            <a href="#" class="bottom-bar-item book-now-item trigger-booking">
+            <a href="#" class="bottom-bar-item book-now-item trigger-booking" id="mbar-book">
                 <i class="fa-solid fa-calendar-days"></i>
                 <span data-i18n="mbarBook">احجز الآن</span>
+            </a>
+            <a href="#locations" class="bottom-bar-item" id="mbar-location">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <span data-i18n="mbarLocation">موقعنا</span>
             </a>
         </div>
     </div>

@@ -28,23 +28,24 @@ const translations = {
         heroCTA1: "احجز طاولتك الآن",
         heroCTA2: "استعرض قائمتنا",
         heroScroll: "اسحب للأسفل",
+        heroFormTitle: "احجز طاولتك الآن",
 
         // Services Section
         servicesBadge: "خدماتنا المتميزة",
         servicesTitle: "رعاية تفاصيل تجربتك الطهوية",
         servicesSubtitle: "نحن لا نقدم مجرد طعام، بل نصنع تجارب حسية فريدة ترضي شغف عشاق اللحوم الفاخرة.",
-        s1Title: "ستيك واغيو وأنجوس فاخر",
-        s1Desc: "أجود قطع اللحم المختارة بعناية والمعتقة رطباً أو جافاً لضمان قوام طري ونكهة غنية عميقة.",
+        s1Title: "ستيك يو إس دي إيه تشويس الفاخر",
+        s1Desc: "أجود قطع اللحم البقري الممتازة والمعتقة لضمان قوام طري ونكهة غنية عميقة.",
         s2Title: "برجر الذواقة المبتكر",
         s2Desc: "تشكيلة برجر مفرومة طازجاً من لحم الأنجوس مع إضافات الصوص الخاصة والخبز المخبوز محلياً يومياً.",
         s3Title: "بوفيه السلطات الطازجة",
         s3Desc: "ألوان من الخضار والمقبلات العضوية المحضرة فوراً، مع تشكيلة واسعة من التتبيلات الحصرية لمطعمنا.",
-        s4Title: "كوكتيلات موسمية مبتكرة",
-        s4Desc: "قائمة مشروبات باردة وموكتيلات منعشة ممزوجة بالأعشاب الطبيعية والفواكه الاستوائية الطازجة.",
-        s5Title: "وجبات خاصة بالأطفال",
-        s5Desc: "خيارات لذيذة ومغذية متوازنة معدة خصيصاً لتناسب أذواق ضيوفنا الصغار في بيئة عائلية مرحة.",
-        s6Title: "ضيافة الحفلات والمناسبات",
-        s6Desc: "نقل تجربة ستيك هاوس الفاخرة إلى مناسباتكم الخاصة وحفلاتكم الخارجية بخدمة كاملة وتجهيزات راقية.",
+        s4Title: "قائمة وجبات الأطفال",
+        s4Desc: "خيارات لذيذة ومغذية متوازنة معدة خصيصاً لتناسب أذواق ضيوفنا الصغار في بيئة عائلية مرحة.",
+        s5Title: "استضافة مناسبات الشركات",
+        s5Desc: "تجهيز صالات وقوائم طعام خاصة بلقاءات واجتماعات الشركات والمؤسسات بخدمة استثنائية.",
+        s6Title: "خدمات الضيافة الفاخرة VIP",
+        s6Desc: "نقل تجربة شواء ستيك هاوس الفاخرة إلى مناسباتكم وحفلاتكم الخاصة بخدمة كاملة وتجهيزات راقية.",
 
         // Menu Filters
         menuBadge: "استمتع بالمذاق",
@@ -70,7 +71,7 @@ const translations = {
 
         // Locations Map Section
         locationsBadge: "تفضل بزيارتنا",
-        locationsTitle: "فروعنا في مدينة الرياض",
+        locationsTitle: "فروعنا في المملكة",
         locationsSubtitle: "اختر الفرع الأقرب إليك واستكشف تفاصيل الاتصال والاتجاهات لتجربة شواء استثنائية.",
         mapGetDirections: "الحصول على الاتجاهات",
         mapHours: "ساعات العمل:",
@@ -96,21 +97,26 @@ const translations = {
         formName: "الاسم الكامل *",
         formPhone: "رقم الجوال * (+966)",
         formEmail: "البريد الإلكتروني *",
-        formBranch: "الفرع المطلوب *",
-        formBranchSelect: "-- اختر الفرع --",
+        formInterest: "الاهتمام المطلوب *",
+        formInterestSelect: "-- اختر نوع الاهتمام --",
         formDateTime: "تاريخ ووقت الموعد *",
-        formCity: "المدينة والمنطقة *",
+        formCity: "المدينة *",
+        formCitySelect: "-- اختر المدينة --",
         formMessage: "ملاحظات خاصة أو طلبات (اختياري)",
         formSubmit: "تأكيد وإرسال طلب الحجز",
         formSubmitting: "جاري تأكيد الحجز...",
         
-        optTahlia: "شارع التحلية / Tahlia St",
-        optPrinceTurki: "طريق الأمير تركي / Prince Turki Rd",
-        optRiyadhFront: "رياض فرونت / Riyadh Front",
+        optLunchDinner: "غداء / عشاء / Lunch/Dinner",
+        optCorporate: "مناسبة شركات / Corporate Event",
+        optBirthday: "حفلة عيد ميلاد / Birthday Party",
+        optCatering: "VIP ضيافة خاصة / VIP Catering",
+        optRiyadh: "الرياض / Riyadh",
+        optJeddah: "جدة / Jeddah",
+        optKhobar: "الخبر / Khobar",
 
         // Success Screen
-        successTitle: "تم إرسال طلب الحجز بنجاح!",
-        successDesc: "شكراً لاختيارك ستيك هاوس. تم استلام بياناتك وتوجيهها لفرعك المفضل. ستصلك رسالة تأكيد إلكترونية، وسنتصل بك لتأكيد الطاولة النهائية.",
+        successTitle: "شكراً لاختيارك ستيك هاوس. تم استلام طلبك.",
+        successDesc: "تم استلام طلبك بنجاح. ستصلك رسالة تأكيد إلكترونية فوراً.",
         successWABtn: "تأكيد سريع عبر واتساب",
         successMenuBtn: "تصفح القائمة أثناء الانتظار",
 
@@ -118,9 +124,9 @@ const translations = {
         errNameReq: "الاسم مطلوب. يرجى إدخال اسمك الكامل.",
         errPhoneFormat: "يرجى إدخال رقم هاتف صحيح. مثال: 05xxxxxxxx أو 5xxxxxxxx",
         errEmailFormat: "يرجى إدخال بريد إلكتروني صحيح.",
-        errBranchReq: "يرجى اختيار الفرع المطلوب.",
+        errInterestReq: "يرجى اختيار نوع الاهتمام.",
         errDateReq: "يرجى اختيار التاريخ والوقت.",
-        errCityReq: "المدينة والمنطقة مطلوبة.",
+        errCityReq: "يرجى اختيار المدينة.",
         errRateLimit: "يرجى الانتظار 60 ثانية قبل تقديم طلب حجز آخر.",
 
         // Modal Specifics
@@ -128,9 +134,9 @@ const translations = {
         modalSubtitle: "يرجى تعبئة كافة التفاصيل المطلوبة وسنتواصل معك فوراً لتأكيد الحجز.",
 
         // Mobile Sticky Bar
-        mbarHome: "الرئيسية",
-        mbarMenu: "القائمة",
+        mbarCall: "اتصل الآن",
         mbarBook: "احجز الآن",
+        mbarLocation: "موقعنا",
 
         // Footer & Contact Info
         fLinksTitle: "روابط سريعة",
@@ -172,23 +178,24 @@ const translations = {
         heroCTA1: "Book Your Table Now",
         heroCTA2: "View Our Menu",
         heroScroll: "Scroll Down",
+        heroFormTitle: "Book Your Table",
 
         // Services Section
         servicesBadge: "Our Services",
         servicesTitle: "Elevating Your Steak Experience",
         servicesSubtitle: "We do not just serve steaks; we curate culinary sensory memories that satisfy every steak connoisseur.",
-        s1Title: "Prime Wagyu & Angus Steaks",
-        s1Desc: "Hand-selected, USDA Prime and Australian Wagyu cuts, wet and dry-aged for rich flavor and maximum tenderness.",
-        s2Title: "Gourmet Burgers Selection",
+        s1Title: "Premium USDA Choice Steaks",
+        s1Desc: "Hand-selected, USDA Choice and Prime cuts, aged for rich flavor and maximum tenderness.",
+        s2Title: "Gourmet Burgers",
         s2Desc: "Freshly ground daily Angus patties on brioche buns with premium toppings and signature house sauces.",
         s3Title: "Fresh Salad Bar",
         s3Desc: "Organic crisp greens, house dressings, artisanal cheeses, and gourmet appetizers prepared fresh.",
-        s4Title: "Seasonal Signature Mocktails",
-        s4Desc: "Exotic botanical fruit blends, custom infused herbs, and cooling premium mocktails.",
-        s5Title: "Kids' Gourmet Menu",
-        s5Desc: "Fresh, healthy, and kid-approved plates crafted with the same culinary care for our junior diners.",
-        s6Title: "Private Event Catering",
-        s6Desc: "Bring our premium open-fire grilling station and upscale dining service straight to your events.",
+        s4Title: "Kids Menu",
+        s4Desc: "Fresh, healthy, and kid-approved plates crafted with the same culinary care for our junior diners.",
+        s5Title: "Corporate Event Hosting",
+        s5Desc: "Exclusive venues and custom dining packages designed to host corporate events and business meetings.",
+        s6Title: "VIP Catering Services",
+        s6Desc: "Bring our premium open-fire grilling station and upscale dining service straight to your private events.",
 
         // Menu Filters
         menuBadge: "Savor The Taste",
@@ -214,7 +221,7 @@ const translations = {
 
         // Locations Map Section
         locationsBadge: "Visit Us",
-        locationsTitle: "Our Branches in Riyadh",
+        locationsTitle: "Our Branches in KSA",
         locationsSubtitle: "Find your nearest branch, get branch operating times, and access direct navigation links.",
         mapGetDirections: "Get Directions",
         mapHours: "Hours:",
@@ -240,31 +247,36 @@ const translations = {
         formName: "Full Name *",
         formPhone: "Mobile Number * (+966)",
         formEmail: "Email Address *",
-        formBranch: "Preferred Branch *",
-        formBranchSelect: "-- Select Branch --",
+        formInterest: "Preferred Interest *",
+        formInterestSelect: "-- Select Interest --",
         formDateTime: "Preferred Date & Time *",
         formCity: "City / Area *",
+        formCitySelect: "-- Select City --",
         formMessage: "Special Requests / Notes (Optional)",
         formSubmit: "Confirm Booking Request",
         formSubmitting: "Confirming booking...",
         
-        optTahlia: "شارع التحلية / Tahlia St",
-        optPrinceTurki: "طريق الأمير تركي / Prince Turki Rd",
-        optRiyadhFront: "رياض فرونت / Riyadh Front",
+        optLunchDinner: "Lunch / Dinner",
+        optCorporate: "Corporate Event",
+        optBirthday: "Birthday Party",
+        optCatering: "VIP Catering Services",
+        optRiyadh: "Riyadh",
+        optJeddah: "Jeddah",
+        optKhobar: "Khobar",
 
         // Success Screen
-        successTitle: "Reservation Request Received!",
-        successDesc: "Thank you for choosing Steak House. Your booking request has been forwarded to the branch manager. A confirmation email has been sent, and we will contact you shortly.",
-        successWABtn: "Chat Now on WhatsApp",
+        successTitle: "Thank you for choosing Steak House! We have received your request.",
+        successDesc: "Your request has been successfully submitted. An automated HTML email confirmation will be sent shortly.",
+        successWABtn: "Chat on WhatsApp now to confirm faster",
         successMenuBtn: "View Menu While Waiting",
 
         // Errors & Rate limit
         errNameReq: "Full name is required.",
         errPhoneFormat: "Invalid phone number. Must be a Saudi mobile number (e.g., 05xxxxxxxx or 5xxxxxxxx).",
         errEmailFormat: "Invalid email address format.",
-        errBranchReq: "Please choose a branch.",
+        errInterestReq: "Please select an interest.",
         errDateReq: "Please pick a date and time.",
-        errCityReq: "City and area is required.",
+        errCityReq: "Please select a city.",
         errRateLimit: "Please wait 60 seconds before submitting another booking request.",
 
         // Modal Specifics
@@ -272,9 +284,9 @@ const translations = {
         modalSubtitle: "Complete the form below and our team will get in touch with you immediately.",
 
         // Mobile Sticky Bar
-        mbarHome: "Home",
-        mbarMenu: "Menu",
+        mbarCall: "Call Now",
         mbarBook: "Book Now",
+        mbarLocation: "Location",
 
         // Footer & Contact Info
         fLinksTitle: "Quick Links",
@@ -420,13 +432,13 @@ class LeadDB {
         const timeStr = new Date(lead.preferred_date).toLocaleDateString() + ' ' + new Date(lead.preferred_date).toLocaleTimeString();
         
         console.log(
-            `%c[WHATSAPP API] Message to +966 55 477 2166:\n"New Lead Received! Name: ${lead.name}, Phone: ${lead.phone}, Branch: ${lead.restaurant}, Date: ${timeStr}"`,
+            `%c[WHATSAPP API] Message to +966 55 858 6602:\n"New Lead Received! Name: ${lead.name}, Phone: ${lead.phone}, Interest: ${lead.interest}, City: ${lead.city}, Date: ${timeStr}"`,
             'background: #25D366; color: white; padding: 6px; font-weight: bold; border-radius: 4px;'
         );
         
         console.log(
-            `%c[SMTP EMAIL] To: ${lead.email}\nSubject: Table Reservation Confirmation - Steak House Riyadh\nBody:\n<html>\n  <body style="font-family: Arial, sans-serif; color: #1A1A1B; background-color: #F9F9F7; padding: 30px;">\n    <div style="max-width: 600px; margin: 0 auto; background-color: #1A1A1B; color: #F9F9F7; border: 1px solid #C5A059; border-radius: 6px; padding: 30px;">\n      <h2 style="color: #C5A059; text-align: center; border-bottom: 1px solid rgba(197,160,89,0.3); padding-bottom: 15px;">STEAK HOUSE</h2>\n      <p>Dear <strong>${lead.name}</strong>,</p>\n      <p>Thank you for choosing Steak House Riyadh. We have received your booking request details:</p>\n      <table style="width: 100%; border-collapse: collapse; margin: 20px 0; color: #F9F9F7;">\n        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);"><td style="padding: 8px 0; font-weight: bold; color: #C5A059;">Branch:</td><td style="padding: 8px 0;">${lead.restaurant}</td></tr>\n        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);"><td style="padding: 8px 0; font-weight: bold; color: #C5A059;">Preferred Time:</td><td style="padding: 8px 0;">${timeStr}</td></tr>\n        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);"><td style="padding: 8px 0; font-weight: bold; color: #C5A059;">Area:</td><td style="padding: 8px 0;">${lead.city}</td></tr>\n        <tr><td style="padding: 8px 0; font-weight: bold; color: #C5A059;">Notes:</td><td style="padding: 8px 0;">${lead.message || '-'}</td></tr>\n      </table>\n      <p style="border-top: 1px solid rgba(197,160,89,0.3); padding-top: 15px; text-align: center; font-size: 0.9rem; color: rgba(255,255,255,0.7);">Our branch manager will contact you at <strong>${lead.phone}</strong> shortly to finalize the reservation.</p>\n    </div>\n  </body>\n</html>`,
-            'background: #C5A059; color: #1A1A1B; padding: 6px; font-weight: bold; border-radius: 4px;'
+            `%c[SMTP EMAIL] To: ${lead.email}\nSubject: Table Reservation/Inquiry Confirmation - Steak House Saudi Arabia\nBody:\n<html>\n  <body style="font-family: Arial, sans-serif; color: #1A1A1B; background-color: #F9F9F7; padding: 30px;">\n    <div style="max-width: 600px; margin: 0 auto; background-color: #1A1A1B; color: #F5F5DC; border: 1px solid #DAA520; border-radius: 6px; padding: 30px;">\n      <h2 style="color: #DAA520; text-align: center; border-bottom: 1px solid rgba(218,165,32,0.3); padding-bottom: 15px;">STEAK HOUSE</h2>\n      <p>Dear <strong>${lead.name}</strong>,</p>\n      <p>Thank you for choosing Steak House. We have received your request details:</p>\n      <table style="width: 100%; border-collapse: collapse; margin: 20px 0; color: #F5F5DC;">\n        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);"><td style="padding: 8px 0; font-weight: bold; color: #DAA520;">Interest:</td><td style="padding: 8px 0;">${lead.interest}</td></tr>\n        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);"><td style="padding: 8px 0; font-weight: bold; color: #DAA520;">Preferred Time:</td><td style="padding: 8px 0;">${timeStr}</td></tr>\n        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);"><td style="padding: 8px 0; font-weight: bold; color: #DAA520;">City:</td><td style="padding: 8px 0;">${lead.city}</td></tr>\n        <tr><td style="padding: 8px 0; font-weight: bold; color: #DAA520;">Notes:</td><td style="padding: 8px 0;">${lead.message || '-'}</td></tr>\n      </table>\n      <p style="border-top: 1px solid rgba(218,165,32,0.3); padding-top: 15px; text-align: center; font-size: 0.9rem; color: rgba(255,255,255,0.7);">Our manager will contact you at <strong>${lead.phone}</strong> shortly to finalize details.</p>\n    </div>\n  </body>\n</html>`,
+            'background: #DAA520; color: #1A1A1B; padding: 6px; font-weight: bold; border-radius: 4px;'
         );
     }
 
@@ -553,43 +565,43 @@ const menuItems = [
 // Branches Dataset for Riyadh Map Markers
 const branchData = [
     {
-        id: "branch-tahlia",
-        nameAr: "فرع شارع التحلية",
-        nameEn: "Tahlia St Branch",
+        id: "branch-riyadh",
+        nameAr: "فرع الرياض",
+        nameEn: "Riyadh Branch",
         lat: 24.6983,
         lng: 46.6853,
         addressAr: "شارع التحلية، حي العليا، الرياض",
         addressEn: "Al Tahlia Street, Al Olaya, Riyadh",
-        phone: "+966 55 477 2166",
+        phone: "+966 55 858 6602",
         hoursAr: "12:00 مساءً - 12:00 منتصف الليل",
         hoursEn: "12:00 PM - 12:00 AM",
         directionsLink: "https://maps.google.com/?q=24.6983,46.6853"
     },
     {
-        id: "branch-turki",
-        nameAr: "فرع طريق الأمير تركي الأول",
-        nameEn: "Prince Turki Rd Branch",
-        lat: 24.7214,
-        lng: 46.6341,
-        addressAr: "طريق الأمير تركي بن عبدالعزيز الأول، حي المحمدية، الرياض",
-        addressEn: "Prince Turki Ibn Abdulaziz Al Awwal Rd, Al Mohammadiyah, Riyadh",
-        phone: "+966 55 477 2166",
+        id: "branch-jeddah",
+        nameAr: "فرع جدة",
+        nameEn: "Jeddah Branch",
+        lat: 21.5433,
+        lng: 39.1728,
+        addressAr: "طريق الكورنيش، حي الحمراء، جدة",
+        addressEn: "Corniche Road, Al Hamra, Jeddah",
+        phone: "+966 55 858 6602",
         hoursAr: "12:00 مساءً - 01:00 صباحاً",
         hoursEn: "12:00 PM - 01:00 AM",
-        directionsLink: "https://maps.google.com/?q=24.7214,46.6341"
+        directionsLink: "https://maps.google.com/?q=21.5433,39.1728"
     },
     {
-        id: "branch-front",
-        nameAr: "فرع رياض فرونت (روشن فرونت)",
-        nameEn: "Riyadh Front Branch",
-        lat: 24.8432,
-        lng: 46.7329,
-        addressAr: "طريق المطار، روشن فرونت، الرياض",
-        addressEn: "Airport Road, Roshn Front, Riyadh",
-        phone: "+966 55 477 2166",
+        id: "branch-khobar",
+        nameAr: "فرع الخبر",
+        nameEn: "Khobar Branch",
+        lat: 26.2886,
+        lng: 50.2078,
+        addressAr: "طريق الأمير تركي، حي اليرموك، الخبر",
+        addressEn: "Prince Turki Road, Al Yarmouk, Khobar",
+        phone: "+966 55 858 6602",
         hoursAr: "12:00 مساءً - 01:00 صباحاً",
         hoursEn: "12:00 PM - 01:00 AM",
-        directionsLink: "https://maps.google.com/?q=24.8432,46.7329"
+        directionsLink: "https://maps.google.com/?q=26.2886,50.2078"
     }
 ];
 
@@ -623,6 +635,7 @@ class AppController {
         this.setupMobileMenu();
         this.setupParallax();
         this.renderMenuGrid('all');
+        this.renderMobileAccordionMenu();
         this.setupMenuFilters();
         this.renderGalleryGrid();
         this.setupMap();
@@ -677,16 +690,25 @@ class AppController {
         }
 
         // Adjust select option placeholders
-        const selects = document.querySelectorAll('.branch-select');
-        selects.forEach(select => {
+        const selectInterests = document.querySelectorAll('.interest-select');
+        selectInterests.forEach(select => {
             const firstOpt = select.options[0];
             if (firstOpt) {
-                firstOpt.text = translations[lang].formBranchSelect;
+                firstOpt.text = translations[lang].formInterestSelect;
+            }
+        });
+
+        const selectCities = document.querySelectorAll('.city-select');
+        selectCities.forEach(select => {
+            const firstOpt = select.options[0];
+            if (firstOpt) {
+                firstOpt.text = translations[lang].formCitySelect;
             }
         });
 
         // Re-render components with translated content
         this.renderMenuGrid(this.activeCategory || 'all');
+        this.renderMobileAccordionMenu();
         this.renderGalleryGrid();
         this.renderBranchesList();
         this.updateMapPopups();
@@ -978,6 +1000,7 @@ class AppController {
     }
 
     setupForms() {
+        const heroForm = document.getElementById('hero-booking-form');
         const inlineForm = document.getElementById('inline-booking-form');
         const modalForm = document.getElementById('modal-booking-form');
 
@@ -986,8 +1009,16 @@ class AppController {
         tomorrow.setHours(tomorrow.getHours() + 24);
         const tomorrowStr = tomorrow.toISOString().substring(0, 16);
         
+        const heroDate = document.getElementById('hero-datetime');
+        if (heroDate) heroDate.value = tomorrowStr;
+
         const inlineDate = document.getElementById('inline-datetime');
         if (inlineDate) inlineDate.value = tomorrowStr;
+
+        if (heroForm) {
+            heroForm.addEventListener('submit', (e) => this.handleFormSubmit(e, 'hero'));
+            this.bindRealtimeValidation('hero');
+        }
 
         if (inlineForm) {
             inlineForm.addEventListener('submit', (e) => this.handleFormSubmit(e, 'inline'));
@@ -1004,20 +1035,21 @@ class AppController {
         const nameField = document.getElementById(`${prefix}-name`);
         const phoneField = document.getElementById(`${prefix}-phone`);
         const emailField = document.getElementById(`${prefix}-email`);
-        const branchField = document.getElementById(`${prefix}-restaurant`);
+        const interestField = document.getElementById(`${prefix}-interest`);
         const dateField = document.getElementById(`${prefix}-datetime`);
         const cityField = document.getElementById(`${prefix}-city`);
 
         nameField.addEventListener('input', () => this.validateField(nameField, prefix, 'errNameReq', val => val.trim().length > 0));
-        phoneField.addEventListener('input', () => this.validateField(phoneField, prefix, 'errPhoneFormat', val => /^(5\d{8}|05\d{8})$/.test(val.trim())));
+        phoneField.addEventListener('input', () => this.validateField(phoneField, prefix, 'errPhoneFormat', val => /^(05\d{8}|5\d{8}|\+9665\d{8})$/.test(val.trim())));
         emailField.addEventListener('input', () => this.validateField(emailField, prefix, 'errEmailFormat', val => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim())));
-        branchField.addEventListener('change', () => this.validateField(branchField, prefix, 'errBranchReq', val => val !== ''));
+        interestField.addEventListener('change', () => this.validateField(interestField, prefix, 'errInterestReq', val => val !== ''));
         dateField.addEventListener('change', () => this.validateField(dateField, prefix, 'errDateReq', val => val !== ''));
-        cityField.addEventListener('input', () => this.validateField(cityField, prefix, 'errCityReq', val => val.trim().length > 0));
+        cityField.addEventListener('change', () => this.validateField(cityField, prefix, 'errCityReq', val => val !== ''));
     }
 
     validateField(field, prefix, errorKey, checkFn) {
         const errSpan = document.getElementById(`err-${prefix}-${field.id.split('-').pop()}`);
+        if (!errSpan) return true;
         if (!checkFn(field.value)) {
             field.classList.add('invalid');
             errSpan.textContent = translations[this.currentLang][errorKey];
@@ -1050,19 +1082,19 @@ class AppController {
         const nameField = document.getElementById(`${prefix}-name`);
         const phoneField = document.getElementById(`${prefix}-phone`);
         const emailField = document.getElementById(`${prefix}-email`);
-        const branchField = document.getElementById(`${prefix}-restaurant`);
+        const interestField = document.getElementById(`${prefix}-interest`);
         const dateField = document.getElementById(`${prefix}-datetime`);
         const cityField = document.getElementById(`${prefix}-city`);
         const messageField = document.getElementById(`${prefix}-message`);
 
         const isNameValid = this.validateField(nameField, prefix, 'errNameReq', val => val.trim().length > 0);
-        const isPhoneValid = this.validateField(phoneField, prefix, 'errPhoneFormat', val => /^(5\d{8}|05\d{8})$/.test(val.trim()));
+        const isPhoneValid = this.validateField(phoneField, prefix, 'errPhoneFormat', val => /^(05\d{8}|5\d{8}|\+9665\d{8})$/.test(val.trim()));
         const isEmailValid = this.validateField(emailField, prefix, 'errEmailFormat', val => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim()));
-        const isBranchValid = this.validateField(branchField, prefix, 'errBranchReq', val => val !== '');
+        const isInterestValid = this.validateField(interestField, prefix, 'errInterestReq', val => val !== '');
         const isDateValid = this.validateField(dateField, prefix, 'errDateReq', val => val !== '');
-        const isCityValid = this.validateField(cityField, prefix, 'errCityReq', val => val.trim().length > 0);
+        const isCityValid = this.validateField(cityField, prefix, 'errCityReq', val => val !== '');
 
-        if (!isNameValid || !isPhoneValid || !isEmailValid || !isBranchValid || !isDateValid || !isCityValid) {
+        if (!isNameValid || !isPhoneValid || !isEmailValid || !isInterestValid || !isDateValid || !isCityValid) {
             return;
         }
 
@@ -1074,6 +1106,9 @@ class AppController {
 
         // Prepare phone structure (enforce +966 with no leading 0)
         let rawPhone = phoneField.value.trim();
+        if (rawPhone.startsWith('+966')) {
+            rawPhone = rawPhone.substring(4);
+        }
         if (rawPhone.startsWith('0')) {
             rawPhone = rawPhone.substring(1);
         }
@@ -1082,10 +1117,10 @@ class AppController {
             name: nameField.value.trim(),
             phone: `+966${rawPhone}`,
             email: emailField.value.trim(),
-            restaurant: branchField.value,
+            interest: interestField.value,
             preferred_date: dateField.value,
-            city: cityField.value.trim(),
-            message: messageField.value.trim()
+            city: cityField.value,
+            message: messageField ? messageField.value.trim() : ''
         };
 
         try {
@@ -1099,8 +1134,8 @@ class AppController {
             // Adjust WA button pre-filled text in success panel
             const waLink = successBox.querySelector('.btn-whatsapp');
             if (waLink) {
-                const message = encodeURIComponent(`Hello Steak House, I would like to inquire about my reservation booking. Name: ${leadData.name} - Branch: ${leadData.restaurant} - Date: ${leadData.preferred_date}`);
-                waLink.href = `https://wa.me/966554772166?text=${message}`;
+                const message = encodeURIComponent(`Hello Steak House, I would like to confirm my reservation/inquiry. Name: ${leadData.name} - Interest: ${leadData.interest} - City: ${leadData.city} - Date: ${leadData.preferred_date}`);
+                waLink.href = `https://wa.me/966558586602?text=${message}`;
             }
 
         } catch (err) {
@@ -1120,25 +1155,96 @@ class AppController {
     resetForm(formId, successBoxId) {
         const form = document.getElementById(formId);
         const successBox = document.getElementById(successBoxId);
+        if (!form) return;
         const submitBtn = form.querySelector('button[type="submit"]');
 
-        if (form && successBox) {
-            form.reset();
-            form.style.display = 'block';
-            successBox.style.display = 'none';
+        form.reset();
+        form.style.display = 'block';
+        if (successBox) successBox.style.display = 'none';
+        if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = translations[this.currentLang].formSubmit;
-
-            // Clean errors
-            const inputs = form.querySelectorAll('.form-control');
-            inputs.forEach(input => input.classList.remove('invalid'));
-
-            const errSpans = form.querySelectorAll('.field-error');
-            errSpans.forEach(span => span.textContent = '');
-            
-            const rateError = form.querySelector('.rate-limit-error');
-            if (rateError) rateError.style.display = 'none';
         }
+
+        // Clean errors
+        const inputs = form.querySelectorAll('.form-control');
+        inputs.forEach(input => input.classList.remove('invalid'));
+
+        const errSpans = form.querySelectorAll('.field-error');
+        errSpans.forEach(span => span.textContent = '');
+        
+        const rateError = form.querySelector('.rate-limit-error');
+        if (rateError) rateError.style.display = 'none';
+    }
+
+    renderMobileAccordionMenu() {
+        const container = document.getElementById('menu-accordion-container');
+        if (!container) return;
+
+        container.innerHTML = '';
+        const categories = [
+            { id: 'steaks', titleAr: 'قطع الستيك', titleEn: 'Steaks' },
+            { id: 'burgers', titleAr: 'برجر الذواقة', titleEn: 'Gourmet Burgers' },
+            { id: 'seafood', titleAr: 'المأكولات البحرية', titleEn: 'Seafood' },
+            { id: 'sides', titleAr: 'الأطباق الجانبية', titleEn: 'Sides' }
+        ];
+
+        categories.forEach((cat, index) => {
+            const accordionItem = document.createElement('div');
+            accordionItem.className = `accordion-item ${index === 0 ? 'active' : ''}`;
+
+            const title = this.currentLang === 'ar' ? cat.titleAr : cat.titleEn;
+            const items = menuItems.filter(item => item.category === cat.id);
+
+            let innerHtml = `
+                <div class="accordion-header">
+                    <span>${title}</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-inner-grid">
+            `;
+
+            items.forEach(item => {
+                const itemTitle = this.currentLang === 'ar' ? item.titleAr : item.titleEn;
+                const itemDesc = this.currentLang === 'ar' ? item.descAr : item.descEn;
+                const itemTag = this.currentLang === 'ar' ? item.tagAr : item.tagEn;
+
+                innerHtml += `
+                    <div class="menu-item" style="display: flex; flex-direction: column;">
+                        <div class="menu-img-wrapper" style="height: 180px;">
+                            <img src="${item.img}" alt="${itemTitle}" loading="lazy">
+                            <span class="menu-badge">${itemTag}</span>
+                        </div>
+                        <div class="menu-details">
+                            <div class="menu-header-row">
+                                <h3 class="menu-item-title" style="font-size: 1.1rem;">${itemTitle}</h3>
+                                <span class="menu-item-price">${item.price}</span>
+                            </div>
+                            <p class="menu-item-desc" style="font-size: 0.85rem; margin-bottom: 10px;">${itemDesc}</p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            innerHtml += `
+                    </div>
+                </div>
+            `;
+
+            accordionItem.innerHTML = innerHtml;
+
+            const header = accordionItem.querySelector('.accordion-header');
+            header.addEventListener('click', () => {
+                const isActive = accordionItem.classList.contains('active');
+                document.querySelectorAll('.accordion-item').forEach(item => item.classList.remove('active'));
+                if (!isActive) {
+                    accordionItem.classList.add('active');
+                }
+            });
+
+            container.appendChild(accordionItem);
+        });
     }
 
     setupActiveNavigation() {

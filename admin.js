@@ -197,31 +197,37 @@ class AdminPortal {
                         <!-- Filters Grid -->
                         <div class="admin-filters">
                             <div class="form-group" style="margin-bottom: 0;">
-                                <label class="form-label" for="search-filter" style="color: var(--primary-color); font-size: 0.75rem;">بحث / Search</label>
-                                <input type="text" id="search-filter" class="form-control" placeholder="اسم الضيف، الجوال..." style="background-color: white; color: var(--text-dark); border-color: var(--border-color);">
+                                <label class="form-label" for="search-filter" style="color: var(--accent-color); font-size: 0.75rem;">بحث / Search</label>
+                                <input type="text" id="search-filter" class="form-control" placeholder="اسم الضيف، الجوال..." style="background-color: var(--bg-dark); color: var(--text-light); border-color: var(--border-color);">
                             </div>
                             <div class="form-group" style="margin-bottom: 0;">
-                                <label class="form-label" for="branch-filter" style="color: var(--primary-color); font-size: 0.75rem;">الفرع / Branch</label>
-                                <select id="branch-filter" class="form-control" style="background-color: white; color: var(--text-dark); border-color: var(--border-color); font-weight: 600;">
+                                <label class="form-label" for="interest-filter" style="color: var(--accent-color); font-size: 0.75rem;">الاهتمام / Interest</label>
+                                <select id="interest-filter" class="form-control" style="background-color: var(--bg-dark); color: var(--text-light); border-color: var(--border-color); font-weight: 600;">
                                     <option value="">-- الكل / All --</option>
-                                    <option value="Tahlia St">شارع التحلية / Tahlia St</option>
-                                    <option value="Prince Turki Rd">طريق الأمير تركي / Prince Turki Rd</option>
-                                    <option value="Riyadh Front">رياض فرونت / Riyadh Front</option>
+                                    <option value="Lunch/Dinner">غداء / عشاء / Lunch/Dinner</option>
+                                    <option value="Corporate Event">مناسبة شركات / Corporate Event</option>
+                                    <option value="Birthday Party">حفلة عيد ميلاد / Birthday Party</option>
+                                    <option value="VIP Catering">VIP ضيافة خاصة / VIP Catering</option>
                                 </select>
                             </div>
                             <div class="form-group" style="margin-bottom: 0;">
-                                <label class="form-label" for="status-filter" style="color: var(--primary-color); font-size: 0.75rem;">الحالة / Status</label>
-                                <select id="status-filter" class="form-control" style="background-color: white; color: var(--text-dark); border-color: var(--border-color); font-weight: 600;">
+                                <label class="form-label" for="status-filter" style="color: var(--accent-color); font-size: 0.75rem;">الحالة / Status</label>
+                                <select id="status-filter" class="form-control" style="background-color: var(--bg-dark); color: var(--text-light); border-color: var(--border-color); font-weight: 600;">
                                     <option value="">-- الكل / All --</option>
                                     <option value="New">جديد / New</option>
                                     <option value="Contacted">تم التواصل / Contacted</option>
-                                    <option value="Booked">مؤكد / Booked</option>
-                                    <option value="No Show">لم يحضر / No Show</option>
+                                    <option value="Won">مؤكد (Won)</option>
+                                    <option value="Lost">ملغي (Lost)</option>
                                 </select>
                             </div>
                             <div class="form-group" style="margin-bottom: 0;">
-                                <label class="form-label" for="city-filter" style="color: var(--primary-color); font-size: 0.75rem;">المدينة / Area</label>
-                                <input type="text" id="city-filter" class="form-control" placeholder="مثال: الملقا..." style="background-color: white; color: var(--text-dark); border-color: var(--border-color);">
+                                <label class="form-label" for="city-filter" style="color: var(--accent-color); font-size: 0.75rem;">المدينة / City</label>
+                                <select id="city-filter" class="form-control" style="background-color: var(--bg-dark); color: var(--text-light); border-color: var(--border-color); font-weight: 600;">
+                                    <option value="">-- الكل / All --</option>
+                                    <option value="Riyadh">الرياض / Riyadh</option>
+                                    <option value="Jeddah">جدة / Jeddah</option>
+                                    <option value="Khobar">الخبر / Khobar</option>
+                                </select>
                             </div>
                         </div>
 
@@ -232,7 +238,7 @@ class AdminPortal {
                                     <tr>
                                         <th data-field="name">الاسم / Guest Name <span class="sort-icon"></span></th>
                                         <th data-field="phone">الهاتف / Mobile <span class="sort-icon"></span></th>
-                                        <th data-field="restaurant">الفرع / Branch <span class="sort-icon"></span></th>
+                                        <th data-field="interest">الاهتمام / Interest <span class="sort-icon"></span></th>
                                         <th data-field="preferred_date">تاريخ الحجز / Booking Date <span class="sort-icon"></span></th>
                                         <th data-field="city">المدينة / City <span class="sort-icon"></span></th>
                                         <th data-field="status">الحالة / Status <span class="sort-icon"></span></th>
@@ -259,9 +265,9 @@ class AdminPortal {
         
         // Bind search and filter events
         document.getElementById('search-filter').addEventListener('input', () => this.refreshDataGrid());
-        document.getElementById('branch-filter').addEventListener('change', () => this.refreshDataGrid());
+        document.getElementById('interest-filter').addEventListener('change', () => this.refreshDataGrid());
         document.getElementById('status-filter').addEventListener('change', () => this.refreshDataGrid());
-        document.getElementById('city-filter').addEventListener('input', () => this.refreshDataGrid());
+        document.getElementById('city-filter').addEventListener('change', () => this.refreshDataGrid());
 
         // Setup table headers for sorting
         const headers = document.querySelectorAll('#leads-data-table th');
@@ -288,7 +294,7 @@ class AdminPortal {
             console.error("Failed to load leads: ", err);
             document.getElementById('leads-table-rows').innerHTML = `
                 <tr>
-                    <td colspan="7" style="text-align: center; padding: 40px; color: #D35400; font-weight: bold;">
+                    <td colspan="7" style="text-align: center; padding: 40px; color: #FF4500; font-weight: bold;">
                         خطأ في جلب البيانات / Failed to retrieve records: ${err.message}
                     </td>
                 </tr>
@@ -319,9 +325,9 @@ class AdminPortal {
         if (!tbody) return;
 
         const searchVal = document.getElementById('search-filter').value.toLowerCase().trim();
-        const branchVal = document.getElementById('branch-filter').value;
+        const interestVal = document.getElementById('interest-filter').value;
         const statusVal = document.getElementById('status-filter').value;
-        const cityVal = document.getElementById('city-filter').value.toLowerCase().trim();
+        const cityVal = document.getElementById('city-filter').value;
 
         // 1. Filter Leads
         let filtered = this.leads.filter(lead => {
@@ -331,11 +337,11 @@ class AdminPortal {
                 (lead.email || '').toLowerCase().includes(searchVal) ||
                 (lead.message || '').toLowerCase().includes(searchVal);
                 
-            const matchesBranch = !branchVal || lead.restaurant === branchVal;
+            const matchesInterest = !interestVal || lead.interest === interestVal;
             const matchesStatus = !statusVal || lead.status === statusVal;
-            const matchesCity = !cityVal || (lead.city || '').toLowerCase().includes(cityVal);
+            const matchesCity = !cityVal || lead.city === cityVal;
 
-            return matchesSearch && matchesBranch && matchesStatus && matchesCity;
+            return matchesSearch && matchesInterest && matchesStatus && matchesCity;
         });
 
         // 2. Sort Leads
@@ -383,8 +389,8 @@ class AdminPortal {
             // Map status CSS
             let statusClass = 'status-new';
             if (lead.status === 'Contacted') statusClass = 'status-contacted';
-            if (lead.status === 'Booked') statusClass = 'status-booked';
-            if (lead.status === 'No Show') statusClass = 'status-noshow';
+            if (lead.status === 'Won') statusClass = 'status-booked';
+            if (lead.status === 'Lost') statusClass = 'status-noshow';
 
             tr.innerHTML = `
                 <td>
@@ -392,7 +398,7 @@ class AdminPortal {
                     <div style="font-size: 0.75rem; color: var(--text-muted);">${this.escapeStr(lead.email)}</div>
                 </td>
                 <td dir="ltr" style="text-align: inherit;">${this.escapeStr(lead.phone)}</td>
-                <td><span style="font-weight: 700;">${lead.restaurant}</span></td>
+                <td><span style="font-weight: 700;">${lead.interest || ''}</span></td>
                 <td>${dateStr}</td>
                 <td>${this.escapeStr(lead.city)}</td>
                 <td>
@@ -401,8 +407,8 @@ class AdminPortal {
                         <select class="admin-status-dropdown" data-id="${lead.id}">
                             <option value="New" ${lead.status === 'New' ? 'selected' : ''}>New</option>
                             <option value="Contacted" ${lead.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
-                            <option value="Booked" ${lead.status === 'Booked' ? 'selected' : ''}>Booked</option>
-                            <option value="No Show" ${lead.status === 'No Show' ? 'selected' : ''}>No Show</option>
+                            <option value="Won" ${lead.status === 'Won' ? 'selected' : ''}>Won</option>
+                            <option value="Lost" ${lead.status === 'Lost' ? 'selected' : ''}>Lost</option>
                         </select>
                     </div>
                 </td>
@@ -442,7 +448,7 @@ class AdminPortal {
         }
 
         // CSV headers
-        let csv = "ID,Guest Name,Phone,Email,Branch,Booking Date,City Area,Special Requests,Status,Submitted At\r\n";
+        let csv = "ID,Guest Name,Phone,Email,Interest,Booking Date,City Area,Special Requests,Status,Submitted At\r\n";
 
         // Generate rows
         this.leads.forEach(lead => {
@@ -455,7 +461,7 @@ class AdminPortal {
                 `"${cleanName}"`,
                 `"${lead.phone || ''}"`,
                 `"${lead.email || ''}"`,
-                lead.restaurant || '',
+                lead.interest || '',
                 lead.preferred_date || '',
                 `"${cleanCity}"`,
                 `"${cleanMessage}"`,

@@ -7,11 +7,11 @@ CREATE TABLE IF NOT EXISTS public.website_leads (
     name TEXT NOT NULL,
     phone TEXT NOT NULL,
     email TEXT NOT NULL,
-    restaurant TEXT NOT NULL, -- Tahlia St, Prince Turki Rd, Riyadh Front
+    interest TEXT NOT NULL CHECK (interest IN ('Lunch/Dinner', 'Corporate Event', 'Birthday Party', 'VIP Catering')),
     preferred_date TIMESTAMP WITH TIME ZONE NOT NULL,
-    city TEXT NOT NULL,
+    city TEXT NOT NULL CHECK (city IN ('Riyadh', 'Jeddah', 'Khobar')),
     message TEXT,
-    status TEXT DEFAULT 'New'::text NOT NULL CHECK (status IN ('New', 'Contacted', 'Booked', 'No Show'))
+    status TEXT DEFAULT 'New'::text NOT NULL CHECK (status IN ('New', 'Contacted', 'Won', 'Lost'))
 );
 
 -- Enable Row Level Security (RLS)
@@ -36,8 +36,8 @@ CREATE POLICY "Allow authenticated update leads" ON public.website_leads
     WITH CHECK (true);
 
 -- Insert premium mock leads (for dashboard presentation and testing)
-INSERT INTO public.website_leads (name, phone, email, restaurant, preferred_date, city, message, status) VALUES
-('أحمد بن خالد', '+966505123456', 'ahmed.khalid@domain.sa', 'Tahlia St', NOW() + INTERVAL '1 day 3 hours', 'الرياض، السليمانية', 'طاولة لشخصين بمناسبة ذكرى زواجنا، يرجى تزيينها بالورود.', 'New'),
-('Sarah Smith', '+966551234567', 'sarah.smith@example.com', 'Riyadh Front', NOW() + INTERVAL '2 days 5 hours', 'Riyadh, Hittin', 'We would like a window seat if possible, thank you.', 'Contacted'),
-('فيصل آل سعود', '+966507777777', 'faisal@royal.sa', 'Prince Turki Rd', NOW() + INTERVAL '3 days 1 hour', 'الرياض، النخيل', 'حجز طاولة لـ 8 أشخاص VIP وتجهيز قائمة تذوق اللحوم الخاصة.', 'Booked'),
-('محمد الشمري', '+966549876543', 'm.shammari@mail.sa', 'Tahlia St', NOW() - INTERVAL '1 day', 'الرياض، الياسمين', 'تنسيق خدمة كاترينج لعيد ميلاد عائلي لـ 20 شخص.', 'No Show');
+INSERT INTO public.website_leads (name, phone, email, interest, preferred_date, city, message, status) VALUES
+('أحمد بن خالد', '+966505123456', 'ahmed.khalid@domain.sa', 'Lunch/Dinner', NOW() + INTERVAL '1 day 3 hours', 'Riyadh', 'طاولة لشخصين بمناسبة ذكرى زواجنا، يرجى تزيينها بالورود.', 'New'),
+('Sarah Smith', '+966551234567', 'sarah.smith@example.com', 'Corporate Event', NOW() + INTERVAL '2 days 5 hours', 'Jeddah', 'We would like a window seat if possible, thank you.', 'Contacted'),
+('فيصل آل سعود', '+966507777777', 'faisal@royal.sa', 'VIP Catering', NOW() + INTERVAL '3 days 1 hour', 'Khobar', 'حجز طاولة لـ 8 أشخاص VIP وتجهيز قائمة تذوق اللحوم الخاصة.', 'Won'),
+('محمد الشمري', '+966549876543', 'm.shammari@mail.sa', 'Birthday Party', NOW() - INTERVAL '1 day', 'Riyadh', 'تنسيق خدمة كاترينج لعيد ميلاد عائلي لـ 20 شخص.', 'Lost');

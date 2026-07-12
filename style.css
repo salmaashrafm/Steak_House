@@ -13,25 +13,25 @@
 
 /* --- Theme Tokens & CSS Variables --- */
 :root {
-    --primary-color: #1A1A1B;
-    --secondary-color: #D35400;
-    --accent-color: #C5A059;
-    --bg-light: #F9F9F7;
-    --bg-dark: #121213;
-    --text-dark: #1A1A1B;
-    --text-light: #F9F9F7;
-    --text-slate: #4A4A4A;
-    --text-muted: #7E7E7E;
+    --primary-color: #1A1A1A;
+    --secondary-color: #FF4500;
+    --accent-color: #DAA520;
+    --bg-light: #1A1A1A;
+    --bg-dark: #111111;
+    --text-dark: #1A1A1A;
+    --text-light: #F5F5DC;
+    --text-slate: #E0E0C5;
+    --text-muted: #A0A085;
     
-    --border-color: #E2E2DF;
-    --border-focus: #C5A059;
+    --border-color: #333333;
+    --border-focus: #DAA520;
     
     --font-en: 'Outfit', sans-serif;
     --font-ar: 'Cairo', sans-serif;
     
-    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    --hover-shadow: 0 15px 40px rgba(197, 160, 89, 0.15);
-    --gold-glow: 0 0 20px rgba(197, 160, 89, 0.4);
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --hover-shadow: 0 15px 40px rgba(218, 165, 32, 0.15);
+    --gold-glow: 0 0 20px rgba(218, 165, 32, 0.4);
     
     --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     --transition-fast: all 0.2s ease;
@@ -367,12 +367,13 @@ nav ul li.active a {
 /* --- Hero Section with Parallax Storytelling --- */
 .hero {
     position: relative;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     overflow: hidden;
     background-color: var(--primary-color);
     color: var(--text-light);
+    padding: 100px 0;
 }
 
 .hero-parallax-bg {
@@ -381,7 +382,7 @@ nav ul li.active a {
     left: 0;
     width: 100%;
     height: 110%;
-    background-image: linear-gradient(rgba(26, 26, 27, 0.6), rgba(26, 26, 27, 0.85)), url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=1920');
+    background-image: linear-gradient(rgba(26, 26, 26, 0.65), rgba(26, 26, 26, 0.9)), url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=1920');
     background-size: cover;
     background-position: center;
     z-index: 1;
@@ -389,15 +390,22 @@ nav ul li.active a {
     will-change: transform;
 }
 
+.hero-container-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
 .hero-content {
     position: relative;
     z-index: 2;
-    max-width: 800px;
-    margin-top: 60px;
 }
 
 .hero-title {
-    font-size: 4rem;
+    font-size: 3.5rem;
     font-weight: 800;
     line-height: 1.15;
     margin-bottom: 25px;
@@ -405,16 +413,41 @@ nav ul li.active a {
 }
 
 html[dir="rtl"] .hero-title {
-    font-size: 3.8rem;
+    font-size: 3.3rem;
     letter-spacing: 0;
     line-height: 1.3;
 }
 
 .hero-subtitle {
-    font-size: 1.25rem;
-    color: rgba(249, 249, 247, 0.8);
+    font-size: 1.15rem;
+    color: rgba(245, 245, 220, 0.85);
     margin-bottom: 40px;
-    max-width: 650px;
+}
+
+.hero-form-box {
+    background-color: rgba(26, 26, 26, 0.85);
+    border: 1px solid rgba(218, 165, 32, 0.25);
+    padding: 30px;
+    border-radius: 4px;
+    box-shadow: var(--card-shadow), var(--gold-glow);
+    backdrop-filter: blur(10px);
+}
+
+.hero-form-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(218, 165, 32, 0.2);
+    padding-bottom: 12px;
+}
+
+.form-grid-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
 }
 
 .hero-ctas {
@@ -443,6 +476,26 @@ html[dir="rtl"] .hero-title {
     color: var(--accent-color);
 }
 
+@media (max-width: 992px) {
+    .hero {
+        min-height: auto;
+        padding: 140px 0 80px 0;
+    }
+    .hero-container-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    .hero-content {
+        text-align: center;
+    }
+    .hero-subtitle {
+        margin: 0 auto 30px auto;
+    }
+    .hero-ctas {
+        justify-content: center;
+    }
+}
+
 @media (max-width: 768px) {
     .hero-title {
         font-size: 2.5rem;
@@ -462,6 +515,15 @@ html[dir="rtl"] .hero-title {
     }
 }
 
+@media (max-width: 576px) {
+    .form-grid-hero {
+        grid-template-columns: 1fr;
+    }
+    .hero-form-box {
+        padding: 20px;
+    }
+}
+
 /* --- Services / Features Section --- */
 .services-grid {
     display: grid;
@@ -471,7 +533,7 @@ html[dir="rtl"] .hero-title {
 }
 
 .service-card {
-    background-color: white;
+    background-color: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border-color);
     padding: 40px 30px;
     border-radius: 4px;
@@ -562,7 +624,7 @@ html[dir="rtl"] .filter-btn {
 }
 
 .menu-item {
-    background-color: white;
+    background-color: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border-color);
     border-radius: 4px;
     overflow: hidden;
@@ -681,7 +743,7 @@ html[dir="rtl"] .menu-badge {
 .about-img-box {
     border: 1px solid var(--border-color);
     padding: 15px;
-    background-color: white;
+    background-color: rgba(255, 255, 255, 0.03);
     box-shadow: var(--card-shadow);
 }
 
@@ -794,7 +856,7 @@ html[dir="rtl"] .exp-text {
 .map-section-grid {
     display: grid;
     grid-template-columns: 1fr 2fr;
-    background-color: white;
+    background-color: rgba(255, 255, 255, 0.02);
     border: 1px solid var(--border-color);
     box-shadow: var(--card-shadow);
     border-radius: 4px;
@@ -829,7 +891,7 @@ html[dir="rtl"] .map-branches-list {
 .branch-selector-card:hover,
 .branch-selector-card.active {
     border-color: var(--accent-color);
-    background-color: var(--bg-light);
+    background-color: rgba(255, 255, 255, 0.05);
 }
 
 .branch-selector-card.active {
@@ -1604,7 +1666,7 @@ html[dir="rtl"] .footer-links li a:hover {
 .admin-login-container {
     width: 100%;
     max-width: 440px;
-    background-color: white;
+    background-color: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border-color);
     box-shadow: var(--card-shadow);
     padding: 40px;
@@ -1613,7 +1675,7 @@ html[dir="rtl"] .footer-links li a:hover {
 }
 
 .admin-dashboard-container {
-    background-color: white;
+    background-color: rgba(255, 255, 255, 0.02);
     border: 1px solid var(--border-color);
     box-shadow: var(--card-shadow);
     border-radius: 4px;
@@ -1671,8 +1733,8 @@ html[dir="rtl"] .admin-table {
 }
 
 .admin-table th {
-    background-color: white;
-    color: var(--primary-color);
+    background-color: var(--bg-dark);
+    color: var(--text-light);
     font-weight: 700;
     padding: 16px 20px;
     border-bottom: 2px solid var(--border-color);
@@ -1761,7 +1823,8 @@ html[dir="rtl"] .admin-table {
     font-size: 0.8rem;
     border: 1px solid var(--border-color);
     border-radius: 4px;
-    background-color: white;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
     cursor: pointer;
     font-family: inherit;
     font-weight: 600;
@@ -1830,5 +1893,77 @@ html[dir="rtl"] .admin-table {
     100% {
         opacity: 1;
         transform: scale(1);
+    }
+}
+
+/* Mobile Accordion Menu Styles */
+.menu-accordion-wrapper {
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.accordion-item {
+    border: 1px solid var(--border-color);
+    background-color: rgba(255, 255, 255, 0.02);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.accordion-header {
+    padding: 18px 24px;
+    background-color: rgba(255, 255, 255, 0.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--text-light);
+    transition: var(--transition-fast);
+    user-select: none;
+}
+
+.accordion-header:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.accordion-header i {
+    transition: transform 0.3s ease;
+    color: var(--accent-color);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-item.active .accordion-content {
+    max-height: 2500px;
+    border-top: 1px solid var(--border-color);
+}
+
+.accordion-item.active .accordion-header i {
+    transform: rotate(180deg);
+}
+
+.accordion-inner-grid {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .menu-filters {
+        display: none !important;
+    }
+    .menu-grid {
+        display: none !important;
+    }
+    .menu-accordion-wrapper {
+        display: flex !important;
     }
 }
