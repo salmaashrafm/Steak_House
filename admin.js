@@ -240,14 +240,15 @@ class AdminPortal {
                                         <th data-field="phone">الهاتف / Mobile <span class="sort-icon"></span></th>
                                         <th data-field="interest">الاهتمام / Interest <span class="sort-icon"></span></th>
                                         <th data-field="preferred_date">تاريخ الحجز / Booking Date <span class="sort-icon"></span></th>
-                                        <th data-field="city">المدينة / City <span class="sort-icon"></span></th>
+                                        <th data-field="city">الفرع / Branch <span class="sort-icon"></span></th>
+                                        <th data-field="area">المنطقة / Area <span class="sort-icon"></span></th>
                                         <th data-field="status">الحالة / Status <span class="sort-icon"></span></th>
                                         <th data-field="created_at">تقديم الطلب / Submitted <span class="sort-icon"></span></th>
                                     </tr>
                                 </thead>
                                 <tbody id="leads-table-rows">
                                     <tr>
-                                        <td colspan="7" style="text-align: center; padding: 40px; color: var(--text-slate);">
+                                        <td colspan="8" style="text-align: center; padding: 40px; color: var(--text-slate);">
                                             جاري تحميل بيانات الحجز... / Loading reservations leads...
                                         </td>
                                     </tr>
@@ -335,6 +336,8 @@ class AdminPortal {
                 (lead.name || '').toLowerCase().includes(searchVal) || 
                 (lead.phone || '').toLowerCase().includes(searchVal) ||
                 (lead.email || '').toLowerCase().includes(searchVal) ||
+                (lead.city || '').toLowerCase().includes(searchVal) ||
+                (lead.area || '').toLowerCase().includes(searchVal) ||
                 (lead.message || '').toLowerCase().includes(searchVal);
                 
             const matchesInterest = !interestVal || lead.interest === interestVal;
@@ -366,7 +369,7 @@ class AdminPortal {
         if (filtered.length === 0) {
             tbody.innerHTML = `
                 <tr>
-                    <td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                    <td colspan="8" style="text-align: center; padding: 40px; color: var(--text-muted);">
                         لا توجد سجلات مطابقة / No reservation leads found.
                     </td>
                 </tr>
@@ -401,6 +404,7 @@ class AdminPortal {
                 <td><span style="font-weight: 700;">${lead.interest || ''}</span></td>
                 <td>${dateStr}</td>
                 <td>${this.escapeStr(lead.city)}</td>
+                <td>${this.escapeStr(lead.area || '-')}</td>
                 <td>
                     <div class="admin-actions-cell">
                         <span class="status-pill ${statusClass}">${lead.status}</span>
@@ -448,13 +452,14 @@ class AdminPortal {
         }
 
         // CSV headers
-        let csv = "ID,Guest Name,Phone,Email,Interest,Booking Date,City Area,Special Requests,Status,Submitted At\r\n";
+        let csv = "ID,Guest Name,Phone,Email,Interest,Booking Date,Restaurant Branch,City Area,Special Requests,Status,Submitted At\r\n";
 
         // Generate rows
         this.leads.forEach(lead => {
             const cleanName = (lead.name || '').replace(/"/g, '""');
             const cleanMessage = (lead.message || '').replace(/"/g, '""').replace(/\r?\n/g, ' ');
             const cleanCity = (lead.city || '').replace(/"/g, '""');
+            const cleanArea = (lead.area || '').replace(/"/g, '""');
 
             const row = [
                 lead.id,
@@ -464,6 +469,7 @@ class AdminPortal {
                 lead.interest || '',
                 lead.preferred_date || '',
                 `"${cleanCity}"`,
+                `"${cleanArea}"`,
                 `"${cleanMessage}"`,
                 lead.status,
                 lead.created_at

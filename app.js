@@ -108,8 +108,10 @@ const translations = {
         formInterest: "الاهتمام المطلوب *",
         formInterestSelect: "-- اختر نوع الاهتمام --",
         formDateTime: "تاريخ ووقت الموعد *",
-        formCity: "المدينة والمنطقة *",
+        formCity: "فرع المطعم المطلوب *",
         formCitySelect: "-- اختر الفرع --",
+        formArea: "المدينة والمنطقة *",
+        formAreaPlaceholder: "مثال: العليا، الرياض",
         formMessage: "ملاحظات خاصة أو طلبات (اختياري)",
         formSubmit: "تأكيد وإرسال طلب الحجز",
         formSubmitting: "جاري تأكيد الحجز...",
@@ -135,6 +137,7 @@ const translations = {
         errInterestReq: "يرجى اختيار نوع الاهتمام.",
         errDateReq: "يرجى اختيار التاريخ والوقت.",
         errCityReq: "يرجى اختيار الفرع المطلوب.",
+        errAreaReq: "يرجى إدخال المدينة والمنطقة.",
         errRateLimit: "يرجى الانتظار 60 ثانية قبل تقديم طلب حجز آخر.",
 
         // Modal Specifics
@@ -265,8 +268,10 @@ const translations = {
         formInterest: "Preferred Interest *",
         formInterestSelect: "-- Select Interest --",
         formDateTime: "Preferred Date & Time *",
-        formCity: "Branch of Interest *",
+        formCity: "Restaurant of Interest *",
         formCitySelect: "-- Select Branch --",
+        formArea: "City / Area *",
+        formAreaPlaceholder: "e.g. Al Olaya, Riyadh",
         formMessage: "Special Requests / Notes (Optional)",
         formSubmit: "Confirm Booking Request",
         formSubmitting: "Confirming booking...",
@@ -292,6 +297,7 @@ const translations = {
         errInterestReq: "Please select an interest.",
         errDateReq: "Please pick a date and time.",
         errCityReq: "Please select a branch location.",
+        errAreaReq: "City / Area is required.",
         errRateLimit: "Please wait 60 seconds before submitting another booking request.",
 
         // Modal Specifics
@@ -1091,6 +1097,7 @@ class AppController {
         const interestField = document.getElementById(`${prefix}-interest`);
         const dateField = document.getElementById(`${prefix}-datetime`);
         const cityField = document.getElementById(`${prefix}-city`);
+        const areaField = document.getElementById(`${prefix}-area`);
 
         nameField.addEventListener('input', () => this.validateField(nameField, prefix, 'errNameReq', val => val.trim().length > 0));
         phoneField.addEventListener('input', () => this.validateField(phoneField, prefix, 'errPhoneFormat', val => /^(05\d{8}|5\d{8}|\+9665\d{8})$/.test(val.trim())));
@@ -1098,6 +1105,9 @@ class AppController {
         interestField.addEventListener('change', () => this.validateField(interestField, prefix, 'errInterestReq', val => val !== ''));
         dateField.addEventListener('change', () => this.validateField(dateField, prefix, 'errDateReq', val => val !== ''));
         cityField.addEventListener('change', () => this.validateField(cityField, prefix, 'errCityReq', val => val !== ''));
+        if (areaField) {
+            areaField.addEventListener('input', () => this.validateField(areaField, prefix, 'errAreaReq', val => val.trim().length > 0));
+        }
     }
 
     validateField(field, prefix, errorKey, checkFn) {
@@ -1138,6 +1148,7 @@ class AppController {
         const interestField = document.getElementById(`${prefix}-interest`);
         const dateField = document.getElementById(`${prefix}-datetime`);
         const cityField = document.getElementById(`${prefix}-city`);
+        const areaField = document.getElementById(`${prefix}-area`);
         const messageField = document.getElementById(`${prefix}-message`);
 
         const isNameValid = this.validateField(nameField, prefix, 'errNameReq', val => val.trim().length > 0);
@@ -1146,8 +1157,9 @@ class AppController {
         const isInterestValid = this.validateField(interestField, prefix, 'errInterestReq', val => val !== '');
         const isDateValid = this.validateField(dateField, prefix, 'errDateReq', val => val !== '');
         const isCityValid = this.validateField(cityField, prefix, 'errCityReq', val => val !== '');
+        const isAreaValid = areaField ? this.validateField(areaField, prefix, 'errAreaReq', val => val.trim().length > 0) : true;
 
-        if (!isNameValid || !isPhoneValid || !isEmailValid || !isInterestValid || !isDateValid || !isCityValid) {
+        if (!isNameValid || !isPhoneValid || !isEmailValid || !isInterestValid || !isDateValid || !isCityValid || !isAreaValid) {
             return;
         }
 
@@ -1173,6 +1185,7 @@ class AppController {
             interest: interestField.value,
             preferred_date: dateField.value,
             city: cityField.value,
+            area: areaField ? areaField.value.trim() : '',
             message: messageField ? messageField.value.trim() : ''
         };
 

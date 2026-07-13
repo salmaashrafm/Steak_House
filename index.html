@@ -437,14 +437,20 @@
                                 </div>
                                 
                                 <div class="form-group">
-                                    <label class="form-label" for="inline-city" data-i18n="formCity">المدينة والمنطقة *</label>
+                                    <label class="form-label" for="inline-city" data-i18n="formCity">فرع المطعم المطلوب *</label>
                                     <select id="inline-city" class="form-control city-select" required>
-                                        <option value="" disabled selected data-i18n="formCitySelect">-- اختر المدينة --</option>
+                                        <option value="" disabled selected data-i18n="formCitySelect">-- اختر الفرع --</option>
                                         <option value="Riyadh" data-i18n="optRiyadh">الرياض / Riyadh</option>
                                         <option value="Jeddah" data-i18n="optJeddah">جدة / Jeddah</option>
                                         <option value="Khobar" data-i18n="optKhobar">الخبر / Khobar</option>
                                     </select>
                                     <span class="field-error" id="err-inline-city"></span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="inline-area" data-i18n="formArea">المدينة والمنطقة *</label>
+                                    <input type="text" id="inline-area" class="form-control" placeholder="مثال: العليا، الرياض" data-i18n="formAreaPlaceholder" required>
+                                    <span class="field-error" id="err-inline-area"></span>
                                 </div>
                             </div>
                             
@@ -621,14 +627,20 @@
                         </div>
                         
                         <div class="form-group">
-                            <label class="form-label" for="modal-city" data-i18n="formCity">المدينة والمنطقة *</label>
+                            <label class="form-label" for="modal-city" data-i18n="formCity">فرع المطعم المطلوب *</label>
                             <select id="modal-city" class="form-control city-select" required>
-                                <option value="" disabled selected data-i18n="formCitySelect">-- اختر المدينة --</option>
+                                <option value="" disabled selected data-i18n="formCitySelect">-- اختر الفرع --</option>
                                 <option value="Riyadh" data-i18n="optRiyadh">الرياض / Riyadh</option>
                                 <option value="Jeddah" data-i18n="optJeddah">جدة / Jeddah</option>
                                 <option value="Khobar" data-i18n="optKhobar">الخبر / Khobar</option>
                             </select>
                             <span class="field-error" id="err-modal-city"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="modal-area" data-i18n="formArea">المدينة والمنطقة *</label>
+                            <input type="text" id="modal-area" class="form-control" placeholder="مثال: العليا، الرياض" data-i18n="formAreaPlaceholder" required>
+                            <span class="field-error" id="err-modal-area"></span>
                         </div>
                     </div>
                     
