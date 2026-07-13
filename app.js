@@ -6,7 +6,7 @@
 // Translation dictionary for Arabic (Default) and English
 const translations = {
     ar: {
-        metaTitle: "ستيك هاوس الرياض | تجربة تناول لحوم فاخرة ومبتكرة",
+        metaTitle: "ستيك هاوس السعودية | تجربة تناول لحوم فاخرة ومبتكرة",
         logoTitle: "ستيك هاوس",
         logoSubtitle: "STEAK HOUSE",
         
@@ -15,6 +15,7 @@ const translations = {
         navServices: "خدماتنا",
         navMenu: "قائمتنا",
         navAbout: "عن الشركة",
+        navEvents: "المناسبات الخاصة",
         navLocations: "فروعنا",
         navGallery: "المعرض",
         navReserve: "الحجوزات",
@@ -22,11 +23,11 @@ const translations = {
         btnBookTable: "احجز طاولتك",
         
         // Hero Section
-        heroBadge: "وجهة اللحوم الفاخرة بالرياض",
+        heroBadge: "وجهة اللحوم الفاخرة في المملكة العربية السعودية",
         heroTitle: "عراقة الطهي تلتقي بفن الشواء الحديث",
         heroSubtitle: "استمتع بتشكيلة فريدة من قطع لحم الواغيو والأنجوس الممتازة، المطهوة بلهب الفحم الطبيعي على أيدي طهاتنا المحترفين لتقديم نكهة لا تنسى.",
-        heroCTA1: "احجز طاولتك الآن",
-        heroCTA2: "استعرض قائمتنا",
+        heroCTA1: "احجز طاولتك الآن / Book Now",
+        heroCTA2: "استعرض قائمتنا / View Menu",
         heroScroll: "اسحب للأسفل",
         heroFormTitle: "احجز طاولتك الآن",
 
@@ -34,18 +35,25 @@ const translations = {
         servicesBadge: "خدماتنا المتميزة",
         servicesTitle: "رعاية تفاصيل تجربتك الطهوية",
         servicesSubtitle: "نحن لا نقدم مجرد طعام، بل نصنع تجارب حسية فريدة ترضي شغف عشاق اللحوم الفاخرة.",
-        s1Title: "ستيك يو إس دي إيه تشويس الفاخر",
-        s1Desc: "أجود قطع اللحم البقري الممتازة والمعتقة لضمان قوام طري ونكهة غنية عميقة.",
-        s2Title: "برجر الذواقة المبتكر",
-        s2Desc: "تشكيلة برجر مفرومة طازجاً من لحم الأنجوس مع إضافات الصوص الخاصة والخبز المخبوز محلياً يومياً.",
-        s3Title: "بوفيه السلطات الطازجة",
-        s3Desc: "ألوان من الخضار والمقبلات العضوية المحضرة فوراً، مع تشكيلة واسعة من التتبيلات الحصرية لمطعمنا.",
-        s4Title: "قائمة وجبات الأطفال",
-        s4Desc: "خيارات لذيذة ومغذية متوازنة معدة خصيصاً لتناسب أذواق ضيوفنا الصغار في بيئة عائلية مرحة.",
-        s5Title: "استضافة مناسبات الشركات",
-        s5Desc: "تجهيز صالات وقوائم طعام خاصة بلقاءات واجتماعات الشركات والمؤسسات بخدمة استثنائية.",
-        s6Title: "خدمات الضيافة الفاخرة VIP",
-        s6Desc: "نقل تجربة شواء ستيك هاوس الفاخرة إلى مناسباتكم وحفلاتكم الخاصة بخدمة كاملة وتجهيزات راقية.",
+        s1Title: "قطع واغيو ويو إس دي إيه برايم الفاخرة",
+        s1Desc: "أجود قطع لحوم الواغيو والـ USDA Prime المعتقة بعناية لتقديم مذاق غني وطراوة لا تضاهى.",
+        s2Title: "شواء الحطب المميز",
+        s2Desc: "طهي اللحوم بلهب فحم السنديان الطبيعي لإكسابها نكهة دخانية أصيلة ولذيثة.",
+        s3Title: "غرف طعام خاصة لفعاليات الشركات",
+        s3Desc: "مساحات وتجهيزات راقية تضمن الخصوصية وتلبي احتياجات اجتماعات ومناسبات أعمالكم.",
+        s4Title: "ضيافة خاصة للمناسبات المنزلية",
+        s4Desc: "نقل تجربة الشواء الفاخرة مباشرة إلى تجمعاتكم العائلية الخاصة بخدمة متكاملة واحترافية.",
+        s5Title: "بار موكتيل مبتكر",
+        s5Desc: "تشكيلة مختارة من المشروبات المبتكرة والموكتيلات المنعشة المعدة بأيدي خبراء مزج النكهات.",
+
+        // Private Events Section
+        eventsBadge: "المناسبات والضيافة / Private Events",
+        eventsTitle: "فعالياتكم الخاصة بلمسة طهي راقية",
+        eventsDesc: "نقدم غرف طعام خاصة ومجهزة بأحدث التقنيات لفعاليات الشركات وغداء العمل، بالإضافة إلى خدمات الضيافة الخارجية المتكاملة لحفلاتكم ومناسباتكم المنزلية. نحن ننقل تجربة الشواء باللهب الحي إلى مكانكم المفضل.",
+        eventsCTA: "اطلب خدمة الضيافة / Order Catering",
+        ef1: "قوائم طعام وتذوق مخصصة للضيوف",
+        ef2: "غرف طعام معزولة صوتياً وتجهيزات صوت وبث",
+        ef3: "طهاة شواء شرفيون لتقديم العرض الحي بموقعكم",
 
         // Menu Filters
         menuBadge: "استمتع بالمذاق",
@@ -100,8 +108,8 @@ const translations = {
         formInterest: "الاهتمام المطلوب *",
         formInterestSelect: "-- اختر نوع الاهتمام --",
         formDateTime: "تاريخ ووقت الموعد *",
-        formCity: "المدينة *",
-        formCitySelect: "-- اختر المدينة --",
+        formCity: "المدينة والمنطقة *",
+        formCitySelect: "-- اختر الفرع --",
         formMessage: "ملاحظات خاصة أو طلبات (اختياري)",
         formSubmit: "تأكيد وإرسال طلب الحجز",
         formSubmitting: "جاري تأكيد الحجز...",
@@ -126,7 +134,7 @@ const translations = {
         errEmailFormat: "يرجى إدخال بريد إلكتروني صحيح.",
         errInterestReq: "يرجى اختيار نوع الاهتمام.",
         errDateReq: "يرجى اختيار التاريخ والوقت.",
-        errCityReq: "يرجى اختيار المدينة.",
+        errCityReq: "يرجى اختيار الفرع المطلوب.",
         errRateLimit: "يرجى الانتظار 60 ثانية قبل تقديم طلب حجز آخر.",
 
         // Modal Specifics
@@ -134,9 +142,8 @@ const translations = {
         modalSubtitle: "يرجى تعبئة كافة التفاصيل المطلوبة وسنتواصل معك فوراً لتأكيد الحجز.",
 
         // Mobile Sticky Bar
-        mbarCall: "اتصل الآن",
-        mbarBook: "احجز الآن",
-        mbarLocation: "موقعنا",
+        mbarCall: "اتصل الآن / Call",
+        mbarBook: "احجز الآن / Book",
 
         // Footer & Contact Info
         fLinksTitle: "روابط سريعة",
@@ -146,7 +153,7 @@ const translations = {
         ccEmail: "البريد الإلكتروني",
         ccAddress: "المقر الرئيسي",
         ccAddressDetail: "طريق الأمير تركي الأول، المحمدية، الرياض، المملكة العربية السعودية",
-        footerDesc: "سلسلة مطاعم راقية تقدم أجود أنواع ستيك اللحم البقري الممتاز وبرجر الذواقة المبتكر في الرياض. نلتزم بأعلى معايير الجودة والاستدامة تماشياً مع رؤية المملكة 2030.",
+        footerDesc: "سلسلة مطاعم شواء راقية تقدم أجود أنواع ستيك اللحم البقري الممتاز وبرجر الذواقة وقطع الواغيو الفاخرة. نلتزم بأعلى معايير الجودة والاستدامة تماشياً مع رؤية المملكة 2030.",
         footerRights: "جميع الحقوق محفوظة © 2026 ستيك هاوس. الرياض، المملكة العربية السعودية.",
         dayWeek: "السبت - الأربعاء",
         dayWeekend: "الخميس - الجمعة",
@@ -156,7 +163,7 @@ const translations = {
         navPrivacy: "سياسة الخصوصية"
     },
     en: {
-        metaTitle: "Steak House Riyadh | Premium & Modern Culinary Dining",
+        metaTitle: "Steak House KSA | Premium Wagyu & Wood-fired Grills",
         logoTitle: "Steak House",
         logoSubtitle: "STEAK HOUSE",
         
@@ -165,6 +172,7 @@ const translations = {
         navServices: "Services",
         navMenu: "Our Menu",
         navAbout: "About Us",
+        navEvents: "Private Events",
         navLocations: "Locations",
         navGallery: "Gallery",
         navReserve: "Reservations",
@@ -172,11 +180,11 @@ const translations = {
         btnBookTable: "Book Your Table",
         
         // Hero Section
-        heroBadge: "Premium Steakhouse Destination in Riyadh",
+        heroBadge: "Premium Steakhouse Destination in Saudi Arabia",
         heroTitle: "Culinary Heritage Meets Modern Flame Grilling",
-        heroSubtitle: "Indulge in our exquisite selection of prime grade Wagyu and Angus beef cuts, charbroiled over oak wood fire by master grillers for an unforgettable flavor.",
-        heroCTA1: "Book Your Table Now",
-        heroCTA2: "View Our Menu",
+        heroSubtitle: "Indulge in our exquisite selection of prime grade Wagyu and USDA Prime beef cuts, charbroiled over oak wood fire by master grillers for an unforgettable flavor.",
+        heroCTA1: "Book Your Table Now / احجز الآن",
+        heroCTA2: "View Our Menu / القائمة",
         heroScroll: "Scroll Down",
         heroFormTitle: "Book Your Table",
 
@@ -184,18 +192,25 @@ const translations = {
         servicesBadge: "Our Services",
         servicesTitle: "Elevating Your Steak Experience",
         servicesSubtitle: "We do not just serve steaks; we curate culinary sensory memories that satisfy every steak connoisseur.",
-        s1Title: "Premium USDA Choice Steaks",
-        s1Desc: "Hand-selected, USDA Choice and Prime cuts, aged for rich flavor and maximum tenderness.",
-        s2Title: "Gourmet Burgers",
-        s2Desc: "Freshly ground daily Angus patties on brioche buns with premium toppings and signature house sauces.",
-        s3Title: "Fresh Salad Bar",
-        s3Desc: "Organic crisp greens, house dressings, artisanal cheeses, and gourmet appetizers prepared fresh.",
-        s4Title: "Kids Menu",
-        s4Desc: "Fresh, healthy, and kid-approved plates crafted with the same culinary care for our junior diners.",
-        s5Title: "Corporate Event Hosting",
-        s5Desc: "Exclusive venues and custom dining packages designed to host corporate events and business meetings.",
-        s6Title: "VIP Catering Services",
-        s6Desc: "Bring our premium open-fire grilling station and upscale dining service straight to your private events.",
+        s1Title: "Premium Wagyu & USDA Prime Cuts",
+        s1Desc: "The finest select Wagyu and USDA Prime cuts, meticulously aged for rich flavor and tenderness.",
+        s2Title: "Signature Wood-Fired Grilling",
+        s2Desc: "Charbroiled over oak wood fire to lock in rich smoky flavors and succulence.",
+        s3Title: "Private Corporate Dining",
+        s3Desc: "Upscale private dining rooms equipped with high-tech presentation setups for corporate events.",
+        s4Title: "Specialized Home Catering",
+        s4Desc: "Bringing our signature live open-fire grilling station and premium service directly to your home gatherings.",
+        s5Title: "Curated Mocktail Mixology Bar",
+        s5Desc: "Artisanal mocktails and refreshing signature drinks crafted by professional mixologists.",
+
+        // Private Events Section
+        eventsBadge: "Catering & Private Events",
+        eventsTitle: "Your Private Events with an Upscale Touch",
+        eventsDesc: "We offer private dining rooms fully equipped with technology for corporate bookings and business lunches, as well as premium home catering services. We bring the live fire-grilling experience straight to your favorite venue.",
+        eventsCTA: "Order Catering Now / طلب ضيافة",
+        ef1: "Customized menus and curated tasting courses",
+        ef2: "Soundproof rooms with screens and audio systems",
+        ef3: "Chef-led live open-fire grilling show at your home",
 
         // Menu Filters
         menuBadge: "Savor The Taste",
@@ -250,8 +265,8 @@ const translations = {
         formInterest: "Preferred Interest *",
         formInterestSelect: "-- Select Interest --",
         formDateTime: "Preferred Date & Time *",
-        formCity: "City / Area *",
-        formCitySelect: "-- Select City --",
+        formCity: "Branch of Interest *",
+        formCitySelect: "-- Select Branch --",
         formMessage: "Special Requests / Notes (Optional)",
         formSubmit: "Confirm Booking Request",
         formSubmitting: "Confirming booking...",
@@ -260,9 +275,9 @@ const translations = {
         optCorporate: "Corporate Event",
         optBirthday: "Birthday Party",
         optCatering: "VIP Catering Services",
-        optRiyadh: "Riyadh",
-        optJeddah: "Jeddah",
-        optKhobar: "Khobar",
+        optRiyadh: "Riyadh Branch",
+        optJeddah: "Jeddah Branch",
+        optKhobar: "Khobar Branch",
 
         // Success Screen
         successTitle: "Thank you for choosing Steak House! We have received your request.",
@@ -276,7 +291,7 @@ const translations = {
         errEmailFormat: "Invalid email address format.",
         errInterestReq: "Please select an interest.",
         errDateReq: "Please pick a date and time.",
-        errCityReq: "Please select a city.",
+        errCityReq: "Please select a branch location.",
         errRateLimit: "Please wait 60 seconds before submitting another booking request.",
 
         // Modal Specifics
@@ -286,7 +301,6 @@ const translations = {
         // Mobile Sticky Bar
         mbarCall: "Call Now",
         mbarBook: "Book Now",
-        mbarLocation: "Location",
 
         // Footer & Contact Info
         fLinksTitle: "Quick Links",
@@ -296,11 +310,11 @@ const translations = {
         ccEmail: "Email Address",
         ccAddress: "Headquarters",
         ccAddressDetail: "Prince Turki Al Awwal Rd, Al Mohammadiyah, Riyadh, KSA",
-        footerDesc: "A sophisticated restaurant chain in Riyadh specializing in premium Wagyu and Angus cuts, gourmet burgers, and luxury dining aligned with Saudi Vision 2030.",
+        footerDesc: "A sophisticated dining chain in KSA specializing in premium Wagyu and USDA Prime cuts, wood-fired grills, and curated mocktail mixology.",
         footerRights: "All Rights Reserved © 2026 Steak House. Riyadh, Saudi Arabia.",
         dayWeek: "Saturday - Wednesday",
         dayWeekend: "Thursday - Friday",
-        daySalad: "Fresh Salad Bar",
+        daySalad: "Salad Bar & Lunch",
         navAdmin: "Admin Panel",
         navAdminLink: "Admin Dashboard",
         navPrivacy: "Privacy Policy"
@@ -432,14 +446,29 @@ class LeadDB {
         const timeStr = new Date(lead.preferred_date).toLocaleDateString() + ' ' + new Date(lead.preferred_date).toLocaleTimeString();
         
         console.log(
-            `%c[WHATSAPP API] Message to +966 55 858 6602:\n"New Lead Received! Name: ${lead.name}, Phone: ${lead.phone}, Interest: ${lead.interest}, City: ${lead.city}, Date: ${timeStr}"`,
+            `%c[WHATSAPP API] Message to +966 55 477 2166:\n"New Lead Received! Name: ${lead.name}, Phone: ${lead.phone}, Interest: ${lead.interest}, City: ${lead.city}, Date: ${timeStr}"`,
             'background: #25D366; color: white; padding: 6px; font-weight: bold; border-radius: 4px;'
         );
         
         console.log(
-            `%c[SMTP EMAIL] To: ${lead.email}\nSubject: Table Reservation/Inquiry Confirmation - Steak House Saudi Arabia\nBody:\n<html>\n  <body style="font-family: Arial, sans-serif; color: #1A1A1B; background-color: #F9F9F7; padding: 30px;">\n    <div style="max-width: 600px; margin: 0 auto; background-color: #1A1A1B; color: #F5F5DC; border: 1px solid #DAA520; border-radius: 6px; padding: 30px;">\n      <h2 style="color: #DAA520; text-align: center; border-bottom: 1px solid rgba(218,165,32,0.3); padding-bottom: 15px;">STEAK HOUSE</h2>\n      <p>Dear <strong>${lead.name}</strong>,</p>\n      <p>Thank you for choosing Steak House. We have received your request details:</p>\n      <table style="width: 100%; border-collapse: collapse; margin: 20px 0; color: #F5F5DC;">\n        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);"><td style="padding: 8px 0; font-weight: bold; color: #DAA520;">Interest:</td><td style="padding: 8px 0;">${lead.interest}</td></tr>\n        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);"><td style="padding: 8px 0; font-weight: bold; color: #DAA520;">Preferred Time:</td><td style="padding: 8px 0;">${timeStr}</td></tr>\n        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);"><td style="padding: 8px 0; font-weight: bold; color: #DAA520;">City:</td><td style="padding: 8px 0;">${lead.city}</td></tr>\n        <tr><td style="padding: 8px 0; font-weight: bold; color: #DAA520;">Notes:</td><td style="padding: 8px 0;">${lead.message || '-'}</td></tr>\n      </table>\n      <p style="border-top: 1px solid rgba(218,165,32,0.3); padding-top: 15px; text-align: center; font-size: 0.9rem; color: rgba(255,255,255,0.7);">Our manager will contact you at <strong>${lead.phone}</strong> shortly to finalize details.</p>\n    </div>\n  </body>\n</html>`,
-            'background: #DAA520; color: #1A1A1B; padding: 6px; font-weight: bold; border-radius: 4px;'
+            `%c[SMTP EMAIL] To: ${lead.email}\nSubject: Table Reservation/Inquiry Confirmation - Steak House Saudi Arabia\nBody:\n<html>\n  <body style="font-family: Arial, sans-serif; color: #1A1A1B; background-color: #F9F7F2; padding: 30px;">\n    <div style="max-width: 600px; margin: 0 auto; background-color: #1A1A1B; color: #F9F7F2; border: 1px solid #D4AF37; border-radius: 6px; padding: 30px;">\n      <h2 style="color: #D4AF37; text-align: center; border-bottom: 1px solid rgba(212,175,55,0.3); padding-bottom: 15px;">STEAK HOUSE</h2>\n      <p>Dear <strong>${lead.name}</strong>,</p>\n      <p>Thank you for choosing Steak House. We have received your request details:</p>\n      <table style="width: 100%; border-collapse: collapse; margin: 20px 0; color: #F9F7F2;">\n        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);"><td style="padding: 8px 0; font-weight: bold; color: #D4AF37;">Interest:</td><td style="padding: 8px 0;">${lead.interest}</td></tr>\n        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);"><td style="padding: 8px 0; font-weight: bold; color: #D4AF37;">Preferred Time:</td><td style="padding: 8px 0;">${timeStr}</td></tr>\n        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);"><td style="padding: 8px 0; font-weight: bold; color: #D4AF37;">City/Branch:</td><td style="padding: 8px 0;">${lead.city}</td></tr>\n        <tr><td style="padding: 8px 0; font-weight: bold; color: #D4AF37;">Notes:</td><td style="padding: 8px 0;">${lead.message || '-'}</td></tr>\n      </table>\n      <p style="border-top: 1px solid rgba(212,175,55,0.3); padding-top: 15px; text-align: center; font-size: 0.9rem; color: rgba(255,255,255,0.7);">Our manager will contact you at <strong>${lead.phone}</strong> shortly to finalize details.</p>\n    </div>\n  </body>\n</html>`,
+            'background: #D4AF37; color: #1A1A1B; padding: 6px; font-weight: bold; border-radius: 4px;'
         );
+
+        // Webhook integration
+        const webhookUrl = localStorage.getItem('website_webhook_url') || '';
+        if (webhookUrl) {
+            fetch(webhookUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    event: 'new_lead',
+                    lead: lead,
+                    whatsapp_to: '+966554772166'
+                })
+            }).then(r => console.log("Webhook triggered successfully"))
+              .catch(e => console.warn("Failed to trigger webhook:", e));
+        }
     }
 
     uuidv4() {
@@ -570,11 +599,11 @@ const branchData = [
         nameEn: "Riyadh Branch",
         lat: 24.6983,
         lng: 46.6853,
-        addressAr: "شارع التحلية، حي العليا، الرياض",
-        addressEn: "Al Tahlia Street, Al Olaya, Riyadh",
-        phone: "+966 55 858 6602",
-        hoursAr: "12:00 مساءً - 12:00 منتصف الليل",
-        hoursEn: "12:00 PM - 12:00 AM",
+        addressAr: "طريق الأمير تركي الأول، حي المحمدية، الرياض",
+        addressEn: "Prince Turki Al Awwal Rd, Al Mohammadiyah, Riyadh",
+        phone: "+966 55 477 2166",
+        hoursAr: "01:00 مساءً - 12:00 منتصف الليل",
+        hoursEn: "01:00 PM - 12:00 AM",
         directionsLink: "https://maps.google.com/?q=24.6983,46.6853"
     },
     {
@@ -585,9 +614,9 @@ const branchData = [
         lng: 39.1728,
         addressAr: "طريق الكورنيش، حي الحمراء، جدة",
         addressEn: "Corniche Road, Al Hamra, Jeddah",
-        phone: "+966 55 858 6602",
-        hoursAr: "12:00 مساءً - 01:00 صباحاً",
-        hoursEn: "12:00 PM - 01:00 AM",
+        phone: "+966 55 477 2166",
+        hoursAr: "01:00 مساءً - 12:00 منتصف الليل",
+        hoursEn: "01:00 PM - 12:00 AM",
         directionsLink: "https://maps.google.com/?q=21.5433,39.1728"
     },
     {
@@ -598,9 +627,9 @@ const branchData = [
         lng: 50.2078,
         addressAr: "طريق الأمير تركي، حي اليرموك، الخبر",
         addressEn: "Prince Turki Road, Al Yarmouk, Khobar",
-        phone: "+966 55 858 6602",
-        hoursAr: "12:00 مساءً - 01:00 صباحاً",
-        hoursEn: "12:00 PM - 01:00 AM",
+        phone: "+966 55 477 2166",
+        hoursAr: "01:00 مساءً - 12:00 منتصف الليل",
+        hoursEn: "01:00 PM - 12:00 AM",
         directionsLink: "https://maps.google.com/?q=26.2886,50.2078"
     }
 ];
@@ -887,17 +916,18 @@ class AppController {
         container.innerHTML = '';
         branchData.forEach(branch => {
             const card = document.createElement('div');
-            card.className = `branch-selector-card ${branch.id === 'branch-turki' ? 'active' : ''}`;
+            card.className = `branch-selector-card ${branch.id === 'branch-riyadh' ? 'active' : ''}`;
             card.id = `select-${branch.id}`;
 
             const name = this.currentLang === 'ar' ? branch.nameAr : branch.nameEn;
             const address = this.currentLang === 'ar' ? branch.addressAr : branch.addressEn;
             const hours = this.currentLang === 'ar' ? branch.hoursAr : branch.hoursEn;
+            const cityLabel = branch.id.replace('branch-', '').toUpperCase();
 
             card.innerHTML = `
                 <div class="branch-card-header">
                     <span class="branch-name">${name}</span>
-                    <span class="branch-badge">Riyadh</span>
+                    <span class="branch-badge">${cityLabel}</span>
                 </div>
                 <div class="branch-detail-row">
                     <i class="fa-solid fa-location-dot"></i>
@@ -967,7 +997,7 @@ class AppController {
     setupModals() {
         const modal = document.getElementById('booking-modal');
         const closeBtn = document.getElementById('close-modal-btn');
-        const triggers = document.querySelectorAll('.trigger-booking');
+        const triggers = document.querySelectorAll('.trigger-booking, .trigger-catering');
 
         triggers.forEach(trigger => {
             trigger.addEventListener('click', (e) => {
@@ -983,6 +1013,14 @@ class AppController {
                     const localISO = tomorrow.toISOString().substring(0, 16);
                     input.value = localISO;
                 });
+
+                // Prefill interest if it's a catering trigger
+                if (trigger.classList.contains('trigger-catering') || trigger.id === 'catering-floating-widget') {
+                    const interestSelect = modal.querySelector('.interest-select');
+                    if (interestSelect) {
+                        interestSelect.value = 'VIP Catering';
+                    }
+                }
             });
         });
 
@@ -997,6 +1035,21 @@ class AppController {
                 this.resetForm('modal-booking-form', 'modal-success-box');
             }
         });
+
+        // Setup scroll visibility for floating catering widget
+        const cateringWidget = document.getElementById('catering-floating-widget');
+        const eventsSection = document.getElementById('private-events');
+        if (cateringWidget && eventsSection) {
+            window.addEventListener('scroll', () => {
+                const rect = eventsSection.getBoundingClientRect();
+                const offset = window.innerHeight * 0.4;
+                if (rect.top <= window.innerHeight - offset && rect.bottom >= offset) {
+                    cateringWidget.classList.add('show');
+                } else {
+                    cateringWidget.classList.remove('show');
+                }
+            });
+        }
     }
 
     setupForms() {
@@ -1134,8 +1187,8 @@ class AppController {
             // Adjust WA button pre-filled text in success panel
             const waLink = successBox.querySelector('.btn-whatsapp');
             if (waLink) {
-                const message = encodeURIComponent(`Hello Steak House, I would like to confirm my reservation/inquiry. Name: ${leadData.name} - Interest: ${leadData.interest} - City: ${leadData.city} - Date: ${leadData.preferred_date}`);
-                waLink.href = `https://wa.me/966558586602?text=${message}`;
+                const message = encodeURIComponent(`Hello Steak House, I would like to confirm my reservation/inquiry. Name: ${leadData.name} - Interest: ${leadData.interest} - Branch: ${leadData.city} - Date: ${leadData.preferred_date}`);
+                waLink.href = `https://wa.me/966554772166?text=${message}`;
             }
 
         } catch (err) {
